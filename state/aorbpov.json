@@ -1,0 +1,15 @@
+{
+  "series": "01-the-raft.json",
+  "next_part": 2,
+  "last_video_id": "ZhfomphPPC4",
+  "done": [],
+  "log": [
+    {
+      "series": "01-the-raft.json",
+      "part": 1,
+      "branch": null,
+      "video": "ZhfomphPPC4"
+    }
+  ],
+  "playlists": {}
+}

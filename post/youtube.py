@@ -87,9 +87,32 @@ def post_comment(token, video_id, text):
     return r.json()["id"]
 
 
+def find_playlist(token, title):
+    """Reuse a playlist with this exact title if the channel already has one."""
+    page = None
+    for _ in range(5):
+        params = {"part": "snippet", "mine": "true", "maxResults": 50}
+        if page:
+            params["pageToken"] = page
+        r = requests.get(f"{API}/playlists", params=params,
+                         headers={"Authorization": f"Bearer {token}"}, timeout=30)
+        r.raise_for_status()
+        data = r.json()
+        for it in data.get("items", []):
+            if it["snippet"]["title"] == title[:150]:
+                return it["id"]
+        page = data.get("nextPageToken")
+        if not page:
+            return None
+    return None
+
+
 def ensure_playlist(token, playlist_id, title, description, privacy):
     if playlist_id:
         return playlist_id
+    found = find_playlist(token, title)
+    if found:
+        return found
     r = requests.post(f"{API}/playlists", params={"part": "snippet,status"},
                       headers={"Authorization": f"Bearer {token}"},
                       json={"snippet": {"title": title[:150], "description": description[:5000]},
@@ -98,13 +121,19 @@ def ensure_playlist(token, playlist_id, title, description, privacy):
     return r.json()["id"]
 
 
-def add_to_playlist(token, playlist_id, video_id):
-    r = requests.post(f"{API}/playlistItems", params={"part": "snippet"},
-                      headers={"Authorization": f"Bearer {token}"},
-                      json={"snippet": {"playlistId": playlist_id,
-                                        "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
-                      timeout=30)
-    r.raise_for_status()
+def add_to_playlist(token, playlist_id, video_id, tries=6):
+    """New playlists and fresh uploads can answer 409 for a little while: wait and retry."""
+    for attempt in range(tries):
+        r = requests.post(f"{API}/playlistItems", params={"part": "snippet"},
+                          headers={"Authorization": f"Bearer {token}"},
+                          json={"snippet": {"playlistId": playlist_id,
+                                            "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+                          timeout=30)
+        if r.status_code in (409, 500, 503) and attempt < tries - 1:
+            time.sleep(10 * (attempt + 1))
+            continue
+        r.raise_for_status()
+        return
 
 
 def tally_votes(token, video_id, max_pages=10, exclude_channel=None):

@@ -103,8 +103,8 @@ def main():
         playlist_id = youtube.ensure_playlist(
             token, playlist_id, f"{series['title']}: full series | A or B POV",
             f"Every part of {series['title']} in order. You vote, the story follows.", a.privacy)
+        st["playlists"][st["series"]] = playlist_id  # saved even if the add below fails
         youtube.add_to_playlist(token, playlist_id, video["id"])
-        st["playlists"][st["series"]] = playlist_id
     except Exception as e:
         print(f"[{a.channel}] playlist skipped: {e}")
     st["log"].append({"series": st["series"], "part": n, "branch": branch, "video": video["id"]})

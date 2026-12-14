@@ -14,13 +14,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "render"))
 sys.path.insert(0, str(ROOT / "post"))
 import render as R  # noqa: E402
+import meta  # noqa: E402
 
 
 def load_state(channel):
     p = ROOT / "state" / f"{channel}.json"
     if p.exists():
         return p, json.loads(p.read_text())
-    return p, {"series": None, "next_part": 1, "last_video_id": None, "done": [], "log": []}
+    return p, {"series": None, "next_part": 1, "last_video_id": None, "done": [], "log": [], "playlists": {}}
 
 
 def pick_series(channel, state):
@@ -52,13 +53,14 @@ def main():
     part = next(p for p in series["parts"] if p["part"] == n)
 
     token = None if a.dry_run else __import__("youtube").access_token(a.channel)
-    branch, top_voter = None, ""
+    me = None if a.dry_run else __import__("youtube").own_channel_id(token)
+    branch, top_voter, votes = None, "", None
     if "opening" in part:
         if a.branch or a.dry_run:
             branch = a.branch or "A"
         else:
             import youtube
-            votes, top_voter = youtube.tally_votes(token, st["last_video_id"])
+            votes, top_voter = youtube.tally_votes(token, st["last_video_id"], exclude_channel=me)
             if votes["A"] == votes["B"]:
                 branch = random.choice("AB")
             else:
@@ -73,21 +75,38 @@ def main():
 
     def fill(s):
         return s.replace("{winner_text}", winner_text.lower()).replace("{winner}", branch or "")
-    title = fill(part["title"])
-    desc = fill(part["description"])
+    st.setdefault("playlists", {})
+    playlist_id = st["playlists"].get(st["series"])
+    prev_links = [(e["part"], f"https://youtube.com/shorts/{e['video']}")
+                  for e in st["log"] if e["series"] == st["series"]]
+    playlist_url = f"https://www.youtube.com/playlist?list={playlist_id}" if playlist_id else None
+    title = meta.title(series, part, fill)
+    desc = meta.description(series, part, fill, a.channel, prev_links, playlist_url, votes, branch)
     if top_voter:
-        desc += f"\n\nTop vote last part: {top_voter} (thanks!)"
+        desc = desc.replace("\nFollow @", f"\nTop vote last part: {top_voter}. Thanks!\nFollow @", 1)
     print(f"[{a.channel}] {title}")
+    print(desc)
 
     if a.dry_run:
         print(f"[{a.channel}] dry run: rendered {out}, nothing uploaded, state unchanged")
         return
 
     import youtube
-    video = youtube.upload(token, str(out), title, desc,
-                           tags=series.get("tags", ["animation", "pov", "storytime"]),
-                           privacy=a.privacy)
+    video = youtube.upload(token, str(out), title, desc, tags=meta.tags(series), privacy=a.privacy)
     print(f"[{a.channel}] uploaded https://youtube.com/shorts/{video['id']}")
+    # Extras that help discovery; a failure here never undoes the upload.
+    try:
+        youtube.post_comment(token, video["id"], meta.vote_comment(part))
+    except Exception as e:
+        print(f"[{a.channel}] vote comment skipped: {e}")
+    try:
+        playlist_id = youtube.ensure_playlist(
+            token, playlist_id, f"{series['title']}: full series | A or B POV",
+            f"Every part of {series['title']} in order. You vote, the story follows.", a.privacy)
+        youtube.add_to_playlist(token, playlist_id, video["id"])
+        st["playlists"][st["series"]] = playlist_id
+    except Exception as e:
+        print(f"[{a.channel}] playlist skipped: {e}")
     st["log"].append({"series": st["series"], "part": n, "branch": branch, "video": video["id"]})
     st["last_video_id"] = video["id"]
     if part.get("final"):

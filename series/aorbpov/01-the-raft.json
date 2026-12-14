@@ -129,14 +129,14 @@
         "A": "Jump and swim for shore",
         "B": "Stay and steer with half a paddle"
       },
-      "title": "POV: you wake up next to a waterfall 😳 Part 1 #shorts",
-      "description": "POV: you fall asleep on a raft with your two best friends... and wake up next to a waterfall PART 1\n\nA: jump and swim for shore\nB: stay and steer with half a paddle\n\nComment A or B. Most votes decides Part 2 (counted when Part 2 goes up).\n\n#pov #animation #storytime #whatwouldyoudo #shorts",
+      "title": "You wake up next to a WATERFALL 😳 What would you do? (Part 1)",
       "choice_lines": {
         "intro": "",
         "A": "Option A... jump and swim for shore.",
         "B": "Or option B... stay and steer with half a paddle.",
         "outro": "Comment A, or B."
-      }
+      },
+      "hook_line": "Your raft is drifting toward a waterfall and the paddle just snapped. What do you do? 👇"
     },
     {
       "part": 2,
@@ -269,14 +269,14 @@
         "A": "Climb the old rope",
         "B": "Wait for the boat"
       },
-      "title": "The raft didn't make it... Part 2 #shorts",
-      "description": "PART 2. Most of you said {winner_text}, so that's what happened.\n\nA: climb the old rope\nB: wait for the boat you can hear\n\nComment A or B.\n\n#pov #animation #storytime #whatwouldyoudo #shorts",
+      "title": "20 feet from the edge of a waterfall 😬 (Part 2)",
       "choice_lines": {
         "intro": "",
         "A": "Option A... climb the old rope.",
         "B": "Or option B... wait for the boat.",
         "outro": "Comment A, or B."
-      }
+      },
+      "hook_line": "You chose {winner_text}. Now you're stuck on a rock right before the drop. What next? 👇"
     },
     {
       "part": 3,
@@ -405,14 +405,14 @@
         "A": "Explore the glowing tunnel",
         "B": "Scream for help"
       },
-      "title": "Something is glowing behind the waterfall Part 3 #shorts",
-      "description": "PART 3. You chose {winner_text}. It did not go to plan.\n\nA: explore the glowing tunnel\nB: scream for help and hope\n\nComment A or B. Finale next.\n\n#pov #animation #storytime #whatwouldyoudo #shorts",
+      "title": "Something is glowing behind the waterfall 👀 (Part 3)",
       "choice_lines": {
         "intro": "",
         "A": "Option A... explore the glowing tunnel.",
         "B": "Or option B... scream for help.",
         "outro": "Comment A, or B."
-      }
+      },
+      "hook_line": "You chose {winner_text}. And now you're BEHIND the waterfall. What do you do? 👇"
     },
     {
       "part": 4,
@@ -535,8 +535,8 @@
           }
         }
       ],
-      "title": "Did we make it out? FINALE #shorts",
-      "description": "FINALE. You chose {winner_text} and you made it out. Thanks for steering this one.\n\nNext series starts tomorrow: the elevator that only goes DOWN. Follow so you don't miss Part 1.\n\n#pov #animation #storytime #shorts"
+      "title": "Did we survive the waterfall? 🌊 (FINALE)",
+      "hook_line": "You chose {winner_text}. Here's how it ends."
     }
   ],
   "channel": "aorbpov",
@@ -545,5 +545,23 @@
     "marco"
   ],
   "narrator_voice": "af_heart",
-  "pov": "POV: you fall asleep on a raft with your two best friends"
+  "pov": "POV: you fall asleep on a raft with your two best friends",
+  "hashtags": [
+    "#shorts",
+    "#pov",
+    "#survival",
+    "#animation",
+    "#whatwouldyoudo",
+    "#storytime",
+    "#waterfall",
+    "#wouldyourather"
+  ],
+  "tags": [
+    "waterfall pov",
+    "raft survival",
+    "survival story",
+    "what would you do waterfall",
+    "pov survival animation"
+  ],
+  "next_teaser": "Next series starts tomorrow: the elevator that only goes DOWN."
 }

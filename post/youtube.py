@@ -68,8 +68,48 @@ def upload(token, path, title, description, tags=None, privacy="public"):
 VOTE = re.compile(r"^\W*(?:option\s*)?([AB])\b", re.I)
 
 
-def tally_votes(token, video_id, max_pages=10):
-    """Count one vote per commenter: the first A/B their top-level comment starts with."""
+def own_channel_id(token):
+    r = requests.get(f"{API}/channels", params={"part": "id", "mine": "true"},
+                     headers={"Authorization": f"Bearer {token}"}, timeout=30)
+    r.raise_for_status()
+    items = r.json().get("items", [])
+    return items[0]["id"] if items else None
+
+
+def post_comment(token, video_id, text):
+    """Top-level comment from the channel itself (the API can't pin it)."""
+    r = requests.post(f"{API}/commentThreads", params={"part": "snippet"},
+                      headers={"Authorization": f"Bearer {token}"},
+                      json={"snippet": {"videoId": video_id,
+                                        "topLevelComment": {"snippet": {"textOriginal": text}}}},
+                      timeout=30)
+    r.raise_for_status()
+    return r.json()["id"]
+
+
+def ensure_playlist(token, playlist_id, title, description, privacy):
+    if playlist_id:
+        return playlist_id
+    r = requests.post(f"{API}/playlists", params={"part": "snippet,status"},
+                      headers={"Authorization": f"Bearer {token}"},
+                      json={"snippet": {"title": title[:150], "description": description[:5000]},
+                            "status": {"privacyStatus": privacy}}, timeout=30)
+    r.raise_for_status()
+    return r.json()["id"]
+
+
+def add_to_playlist(token, playlist_id, video_id):
+    r = requests.post(f"{API}/playlistItems", params={"part": "snippet"},
+                      headers={"Authorization": f"Bearer {token}"},
+                      json={"snippet": {"playlistId": playlist_id,
+                                        "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+                      timeout=30)
+    r.raise_for_status()
+
+
+def tally_votes(token, video_id, max_pages=10, exclude_channel=None):
+    """Count one vote per commenter: the first A/B their top-level comment starts with.
+    The channel's own comments (its vote prompt) are never counted."""
     votes, seen, page = {"A": 0, "B": 0}, set(), None
     top = (0, "")
     for _ in range(max_pages):
@@ -84,7 +124,10 @@ def tally_votes(token, video_id, max_pages=10):
         for item in data.get("items", []):
             c = item["snippet"]["topLevelComment"]["snippet"]
             author = c.get("authorChannelId", {}).get("value") or c.get("authorDisplayName")
-            m = VOTE.match(c.get("textDisplay", ""))
+            if exclude_channel and author == exclude_channel:
+                continue
+            text = c.get("textDisplay", "").replace("\U0001F170", "A").replace("\U0001F171", "B")
+            m = VOTE.match(text)
             if m and author not in seen:
                 seen.add(author)
                 votes[m.group(1).upper()] += 1

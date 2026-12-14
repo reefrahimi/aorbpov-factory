@@ -1,0 +1,549 @@
+{
+  "series_id": "the-raft",
+  "title": "The Raft",
+  "parts": [
+    {
+      "part": 1,
+      "main": [
+        {
+          "set": "river",
+          "dist": 0.08,
+          "dur": 2.2,
+          "wake": true,
+          "say": "",
+          "speaker": "narrator",
+          "mood": "calm",
+          "cast": {
+            "jade": {
+              "expr": "sleep",
+              "pose": "sit"
+            },
+            "marco": {
+              "expr": "sleep",
+              "pose": "sit"
+            }
+          }
+        },
+        {
+          "set": "river",
+          "dist": 0.2,
+          "dur": 2.5,
+          "speaker": "marco",
+          "say": "Uh... guys? Why is the river so loud?",
+          "cast": {
+            "jade": {
+              "expr": "sleep",
+              "pose": "sit"
+            },
+            "marco": {
+              "expr": "worried",
+              "pose": "stand"
+            }
+          },
+          "mood": "tense"
+        },
+        {
+          "set": "river",
+          "dist": 0.42,
+          "dur": 2.5,
+          "shake": 0.3,
+          "speaker": "narrator",
+          "say": "Because it's not a river anymore. | It's a waterfall.",
+          "cast": {
+            "jade": {
+              "expr": "shocked",
+              "pose": "scared"
+            },
+            "marco": {
+              "expr": "scared",
+              "pose": "scared"
+            }
+          },
+          "mood": "dramatic",
+          "look": 0
+        },
+        {
+          "set": "river",
+          "dist": 0.55,
+          "dur": 2.5,
+          "shake": 0.4,
+          "speaker": "jade",
+          "say": "Okay, I've got the paddle! Everybody lean left!",
+          "cast": {
+            "jade": {
+              "expr": "determined",
+              "pose": "grip",
+              "prop": "paddle"
+            },
+            "marco": {
+              "expr": "worried",
+              "pose": "stand"
+            }
+          },
+          "mood": "panic"
+        },
+        {
+          "set": "river",
+          "dist": 0.66,
+          "dur": 2.2,
+          "shake": 0.9,
+          "sfx": "snap",
+          "speaker": "narrator",
+          "say": "SNAP. | The paddle breaks in half.",
+          "cast": {
+            "jade": {
+              "expr": "shocked",
+              "pose": "grip",
+              "prop": "paddle_broken"
+            },
+            "marco": {
+              "expr": "shocked",
+              "pose": "scared"
+            }
+          },
+          "mood": "dramatic",
+          "look": 0.1
+        },
+        {
+          "set": "river",
+          "dist": 0.82,
+          "dur": 2.5,
+          "shake": 0.7,
+          "speaker": "narrator",
+          "say": "The shore is thirty feet away. The edge is a hundred. | You have to choose. Now.",
+          "cast": {
+            "jade": {
+              "expr": "scared",
+              "pose": "scared"
+            },
+            "marco": {
+              "expr": "scared",
+              "pose": "point"
+            }
+          },
+          "mood": "tense",
+          "look": 0
+        }
+      ],
+      "choice": {
+        "A": "Jump and swim for shore",
+        "B": "Stay and steer with half a paddle"
+      },
+      "title": "POV: you wake up next to a waterfall 😳 Part 1 #shorts",
+      "description": "POV: you fall asleep on a raft with your two best friends... and wake up next to a waterfall PART 1\n\nA: jump and swim for shore\nB: stay and steer with half a paddle\n\nComment A or B. Most votes decides Part 2 (counted when Part 2 goes up).\n\n#pov #animation #storytime #whatwouldyoudo #shorts",
+      "choice_lines": {
+        "intro": "",
+        "A": "Option A... jump and swim for shore.",
+        "B": "Or option B... stay and steer with half a paddle.",
+        "outro": "Comment A, or B."
+      }
+    },
+    {
+      "part": 2,
+      "hook": "You chose: {winner_text}",
+      "opening": {
+        "A": [
+          {
+            "set": "river",
+            "dist": 0.85,
+            "raft": false,
+            "dur": 3.2,
+            "shake": 0.6,
+            "say": "You jump. The current is way stronger than it looked",
+            "cast": {
+              "jade": {
+                "expr": "worried",
+                "pose": "stand"
+              },
+              "marco": {
+                "expr": "scared",
+                "pose": "scared"
+              }
+            }
+          },
+          {
+            "set": "river",
+            "dist": 0.9,
+            "raft": false,
+            "dur": 3.0,
+            "say": "Marco grabs your hand and kicks toward a giant rock",
+            "cast": {
+              "jade": {
+                "expr": "scared",
+                "pose": "scared"
+              },
+              "marco": {
+                "expr": "happy",
+                "pose": "stand"
+              }
+            }
+          }
+        ],
+        "B": [
+          {
+            "set": "river",
+            "dist": 0.85,
+            "dur": 3.0,
+            "shake": 0.7,
+            "say": "You steer with half a paddle. The raft spins. Twice.",
+            "cast": {
+              "jade": {
+                "expr": "worried",
+                "pose": "stand"
+              },
+              "marco": {
+                "expr": "scared",
+                "pose": "scared"
+              }
+            }
+          },
+          {
+            "set": "river",
+            "dist": 0.9,
+            "dur": 3.0,
+            "shake": 1.0,
+            "say": "CRACK. The raft smashes into a giant rock and gets stuck",
+            "cast": {
+              "jade": {
+                "expr": "scared",
+                "pose": "scared"
+              },
+              "marco": {
+                "expr": "worried",
+                "pose": "stand"
+              }
+            }
+          }
+        ]
+      },
+      "main": [
+        {
+          "set": "rock",
+          "dur": 3.2,
+          "say": "Now you're both on a rock. In the middle. 20 feet from the edge",
+          "cast": {
+            "jade": {
+              "expr": "worried",
+              "pose": "stand"
+            },
+            "marco": {
+              "expr": "scared",
+              "pose": "scared"
+            }
+          }
+        },
+        {
+          "set": "rock",
+          "dur": 3.0,
+          "rope": true,
+          "say": "There's an old rope hanging from a broken bridge above you",
+          "cast": {
+            "jade": {
+              "expr": "happy",
+              "pose": "stand"
+            },
+            "marco": {
+              "expr": "worried",
+              "pose": "stand"
+            }
+          }
+        },
+        {
+          "set": "rock",
+          "dur": 3.2,
+          "rope": true,
+          "say": "But Marco swears he can hear a boat motor coming",
+          "cast": {
+            "jade": {
+              "expr": "worried",
+              "pose": "stand"
+            },
+            "marco": {
+              "expr": "happy",
+              "pose": "stand"
+            }
+          }
+        }
+      ],
+      "choice": {
+        "A": "Climb the old rope",
+        "B": "Wait for the boat"
+      },
+      "title": "The raft didn't make it... Part 2 #shorts",
+      "description": "PART 2. Most of you said {winner_text}, so that's what happened.\n\nA: climb the old rope\nB: wait for the boat you can hear\n\nComment A or B.\n\n#pov #animation #storytime #whatwouldyoudo #shorts",
+      "choice_lines": {
+        "intro": "",
+        "A": "Option A... climb the old rope.",
+        "B": "Or option B... wait for the boat.",
+        "outro": "Comment A, or B."
+      }
+    },
+    {
+      "part": 3,
+      "hook": "You chose: {winner_text}",
+      "opening": {
+        "A": [
+          {
+            "set": "rock",
+            "rope": true,
+            "dur": 3.0,
+            "shake": 0.4,
+            "say": "You climb. Halfway up, the rope starts to unravel",
+            "cast": {
+              "jade": {
+                "expr": "worried",
+                "pose": "stand"
+              },
+              "marco": {
+                "expr": "scared",
+                "pose": "scared"
+              }
+            }
+          },
+          {
+            "set": "rock",
+            "rope": true,
+            "dur": 3.0,
+            "shake": 0.9,
+            "say": "It snaps. You both swing straight INTO the waterfall",
+            "cast": {
+              "jade": {
+                "expr": "scared",
+                "pose": "scared"
+              },
+              "marco": {
+                "expr": "worried",
+                "pose": "stand"
+              }
+            }
+          }
+        ],
+        "B": [
+          {
+            "set": "rock",
+            "dur": 3.0,
+            "say": "You wait. The boat shows up. A whole boat!",
+            "cast": {
+              "jade": {
+                "expr": "happy",
+                "pose": "stand"
+              },
+              "marco": {
+                "expr": "happy",
+                "pose": "stand"
+              }
+            }
+          },
+          {
+            "set": "rock",
+            "dur": 3.0,
+            "shake": 0.9,
+            "say": "It's empty. It hits your rock and knocks you both in",
+            "cast": {
+              "jade": {
+                "expr": "scared",
+                "pose": "scared"
+              },
+              "marco": {
+                "expr": "worried",
+                "pose": "stand"
+              }
+            }
+          }
+        ]
+      },
+      "main": [
+        {
+          "set": "cave",
+          "dur": 3.2,
+          "say": "You land on a ledge BEHIND the waterfall. It's dark. It's loud.",
+          "cast": {
+            "jade": {
+              "expr": "worried",
+              "pose": "stand"
+            },
+            "marco": {
+              "expr": "scared",
+              "pose": "scared"
+            }
+          }
+        },
+        {
+          "set": "cave",
+          "glow": true,
+          "dur": 3.0,
+          "say": "Something at the back of the cave is glowing",
+          "cast": {
+            "jade": {
+              "expr": "happy",
+              "pose": "stand"
+            },
+            "marco": {
+              "expr": "worried",
+              "pose": "stand"
+            }
+          }
+        },
+        {
+          "set": "cave",
+          "glow": true,
+          "dur": 3.0,
+          "say": "Marco wants to yell for help. Nobody knows you're here.",
+          "cast": {
+            "jade": {
+              "expr": "worried",
+              "pose": "stand"
+            },
+            "marco": {
+              "expr": "happy",
+              "pose": "stand"
+            }
+          }
+        }
+      ],
+      "choice": {
+        "A": "Explore the glowing tunnel",
+        "B": "Scream for help"
+      },
+      "title": "Something is glowing behind the waterfall Part 3 #shorts",
+      "description": "PART 3. You chose {winner_text}. It did not go to plan.\n\nA: explore the glowing tunnel\nB: scream for help and hope\n\nComment A or B. Finale next.\n\n#pov #animation #storytime #whatwouldyoudo #shorts",
+      "choice_lines": {
+        "intro": "",
+        "A": "Option A... explore the glowing tunnel.",
+        "B": "Or option B... scream for help.",
+        "outro": "Comment A, or B."
+      }
+    },
+    {
+      "part": 4,
+      "final": true,
+      "hook": "You chose: {winner_text}",
+      "opening": {
+        "A": [
+          {
+            "set": "cave",
+            "glow": true,
+            "dur": 3.0,
+            "say": "The glow is a tunnel full of glowing moss",
+            "cast": {
+              "jade": {
+                "expr": "happy",
+                "pose": "stand"
+              },
+              "marco": {
+                "expr": "scared",
+                "pose": "scared"
+              }
+            }
+          },
+          {
+            "set": "cave",
+            "glow": true,
+            "dur": 3.0,
+            "say": "It goes up. And up. All the way to the top of the cliff",
+            "cast": {
+              "jade": {
+                "expr": "happy",
+                "pose": "stand"
+              },
+              "marco": {
+                "expr": "happy",
+                "pose": "stand"
+              }
+            }
+          }
+        ],
+        "B": [
+          {
+            "set": "cave",
+            "dur": 3.0,
+            "say": "You scream. Marco screams louder. The echo is HUGE",
+            "cast": {
+              "jade": {
+                "expr": "worried",
+                "pose": "stand"
+              },
+              "marco": {
+                "expr": "scared",
+                "pose": "scared"
+              }
+            }
+          },
+          {
+            "set": "cave",
+            "glow": true,
+            "dur": 3.0,
+            "say": "A ranger at the top hears it and drops a ladder",
+            "cast": {
+              "jade": {
+                "expr": "happy",
+                "pose": "stand"
+              },
+              "marco": {
+                "expr": "happy",
+                "pose": "stand"
+              }
+            }
+          }
+        ]
+      },
+      "main": [
+        {
+          "set": "bank",
+          "dur": 3.2,
+          "say": "You're out. Dry land. You're never napping on water again.",
+          "cast": {
+            "jade": {
+              "expr": "happy",
+              "pose": "stand"
+            },
+            "marco": {
+              "expr": "happy",
+              "pose": "stand"
+            }
+          }
+        },
+        {
+          "set": "bank",
+          "dur": 3.0,
+          "say": "Then Marco looks at you and says... where's the raft?",
+          "cast": {
+            "jade": {
+              "expr": "happy",
+              "pose": "stand"
+            },
+            "marco": {
+              "expr": "worried",
+              "pose": "stand"
+            }
+          }
+        },
+        {
+          "set": "bank",
+          "dur": 3.2,
+          "endcard": true,
+          "say": "NEXT SERIES: the elevator that only goes down. Follow.",
+          "cast": {
+            "jade": {
+              "expr": "happy",
+              "pose": "stand"
+            },
+            "marco": {
+              "expr": "happy",
+              "pose": "stand"
+            }
+          }
+        }
+      ],
+      "title": "Did we make it out? FINALE #shorts",
+      "description": "FINALE. You chose {winner_text} and you made it out. Thanks for steering this one.\n\nNext series starts tomorrow: the elevator that only goes DOWN. Follow so you don't miss Part 1.\n\n#pov #animation #storytime #shorts"
+    }
+  ],
+  "channel": "aorbpov",
+  "cast": [
+    "jade",
+    "marco"
+  ],
+  "narrator_voice": "af_heart",
+  "pov": "POV: you fall asleep on a raft with your two best friends"
+}

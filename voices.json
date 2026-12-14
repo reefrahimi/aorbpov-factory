@@ -1,0 +1,8 @@
+{
+  "_note": "ElevenLabs voice names for each role. Only used when the ELEVENLABS_API_KEY secret is set; otherwise Kokoro voices from render/audio.py are used. Add the voices you pick to 'My Voices' in ElevenLabs first.",
+  "elevenlabs": {
+    "narrator": "",
+    "jade": "",
+    "marco": ""
+  }
+}

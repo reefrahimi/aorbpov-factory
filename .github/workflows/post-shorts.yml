@@ -1,0 +1,87 @@
+name: Post Shorts
+
+# One slot per channel, a few hours apart, so the channels don't post in lockstep.
+# Times are UTC. 24h between parts gives viewers a day to vote.
+on:
+  schedule:
+    - cron: "17 17 * * *"   # aorbpov (9:17 AM Pacific)
+    - cron: "41 22 * * *"   # takethedealpov (2:41 PM Pacific) - skipped until series/takethedealpov exists
+    - cron: "9 2 * * *"     # chooseyourquest (6:09 PM Pacific) - skipped until series/chooseyourquest exists
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel to post for"
+        required: true
+        default: aorbpov
+      privacy:
+        description: "public, unlisted or private"
+        default: public
+
+permissions:
+  contents: write   # to save state/<channel>.json back to the repo
+
+concurrency:
+  group: post-shorts
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick channel for this time slot
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "17 17 * * *") CH=aorbpov ;;
+            "41 22 * * *") CH=takethedealpov ;;
+            "9 2 * * *")   CH=chooseyourquest ;;
+            *)             CH="${{ inputs.channel }}" ;;
+          esac
+          if [ ! -d "series/$CH" ]; then echo "No series folder for $CH, skipping"; CH=""; fi
+          echo "channel=$CH" >> "$GITHUB_OUTPUT"
+
+      - name: Install
+        if: steps.pick.outputs.channel != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fonts-dejavu
+          mkdir -p ~/.fonts && curl -sL -o ~/.fonts/Poppins-Bold.ttf \
+            https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf && fc-cache -f
+          pip install -r requirements.txt
+
+      - name: Cache voice model
+        if: steps.pick.outputs.channel != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0
+
+      - name: Download voice model (first run only)
+        if: steps.pick.outputs.channel != ''
+        run: |
+          mkdir -p ~/kokoro && cd ~/kokoro
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f kokoro-v1.0.onnx ] || curl -sL -o kokoro-v1.0.onnx $base/kokoro-v1.0.onnx
+          [ -f voices-v1.0.bin ] || curl -sL -o voices-v1.0.bin $base/voices-v1.0.bin
+
+      - name: Render and upload
+        if: steps.pick.outputs.channel != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_AORBPOV: ${{ secrets.YT_REFRESH_TOKEN_AORBPOV }}
+          YT_REFRESH_TOKEN_TAKETHEDEALPOV: ${{ secrets.YT_REFRESH_TOKEN_TAKETHEDEALPOV }}
+          YT_REFRESH_TOKEN_CHOOSEYOURQUEST: ${{ secrets.YT_REFRESH_TOKEN_CHOOSEYOURQUEST }}
+          YT_PRIVACY: ${{ inputs.privacy || 'public' }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}  # optional: leave unset to use free Kokoro voices
+        run: python post/run.py --channel "${{ steps.pick.outputs.channel }}"
+
+      - name: Save progress
+        if: steps.pick.outputs.channel != ''
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add state/
+          git diff --cached --quiet || git commit -m "Posted next part for ${{ steps.pick.outputs.channel }}"
+          git push

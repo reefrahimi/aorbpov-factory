@@ -1,0 +1,6 @@
+cairocffi
+requests
+numpy
+scipy
+soundfile
+kokoro-onnx

@@ -1,7 +1,7 @@
 {
   "series": "01-the-raft.json",
-  "next_part": 3,
-  "last_video_id": "rFEUe_eiesA",
+  "next_part": 4,
+  "last_video_id": "dYIwtjL7kX4",
   "done": [],
   "log": [
     {
@@ -15,6 +15,12 @@
       "part": 2,
       "branch": "A",
       "video": "rFEUe_eiesA"
+    },
+    {
+      "series": "01-the-raft.json",
+      "part": 3,
+      "branch": "B",
+      "video": "dYIwtjL7kX4"
     }
   ],
   "playlists": {

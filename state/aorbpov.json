@@ -1,8 +1,10 @@
 {
-  "series": "01-the-raft.json",
-  "next_part": 4,
-  "last_video_id": "dYIwtjL7kX4",
-  "done": [],
+  "series": null,
+  "next_part": 1,
+  "last_video_id": "0HJS_5xFh-Y",
+  "done": [
+    "01-the-raft.json"
+  ],
   "log": [
     {
       "series": "01-the-raft.json",
@@ -21,6 +23,12 @@
       "part": 3,
       "branch": "B",
       "video": "dYIwtjL7kX4"
+    },
+    {
+      "series": "01-the-raft.json",
+      "part": 4,
+      "branch": "A",
+      "video": "0HJS_5xFh-Y"
     }
   ],
   "playlists": {

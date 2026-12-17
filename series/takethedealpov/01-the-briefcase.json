@@ -1,0 +1,722 @@
+{
+  "series_id": "the-briefcase",
+  "title": "The Briefcase",
+  "channel": "takethedealpov",
+  "cast": [
+    "dealer",
+    "nia"
+  ],
+  "narrator_voice": "bf_emma",
+  "pov": "POV: a stranger sits across from you on the last train home",
+  "theme": {
+    "font": "Anton",
+    "font_weight": "normal",
+    "accent": "#f5c542",
+    "grade": [
+      0.14,
+      0.02,
+      0.18
+    ],
+    "choice_style": "contract",
+    "swivel": {
+      "dealer": -40,
+      "nia": 330
+    },
+    "voices": {
+      "narrator": [
+        [
+          "bf_emma",
+          1.0
+        ]
+      ],
+      "dealer": [
+        [
+          "bm_george",
+          0.7
+        ],
+        [
+          "bm_fable",
+          0.3
+        ]
+      ],
+      "nia": [
+        [
+          "af_sky",
+          0.7
+        ],
+        [
+          "af_nova",
+          0.3
+        ]
+      ]
+    },
+    "endcard": "FOLLOW FOR THE NEXT DEAL"
+  },
+  "hashtags": [
+    "#shorts",
+    "#pov",
+    "#animation",
+    "#whatwouldyoudo",
+    "#storytime",
+    "#wouldyourather",
+    "#takethedeal",
+    "#moneychallenge",
+    "#choices",
+    "#interactivestory",
+    "#chooseyourownadventure",
+    "#animatedstory",
+    "#povstory",
+    "#cartoon",
+    "#youdecide"
+  ],
+  "tags": [
+    "take the deal",
+    "would you take the deal",
+    "million dollar choice",
+    "mysterious stranger",
+    "pov animation money"
+  ],
+  "next_teaser": "Next deal starts tomorrow: the vending machine that sells anything.",
+  "parts": [
+    {
+      "part": 1,
+      "main": [
+        {
+          "set": "subway",
+          "say": "Two A.M., the last train... and the man across from you hasn't blinked once.",
+          "speaker": "narrator",
+          "mood": "dramatic",
+          "cast": {
+            "dealer": {
+              "expr": "calm",
+              "pose": "sit",
+              "prop": "briefcase"
+            },
+            "nia": {
+              "expr": "sleep",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.15,
+          "dur": 2.4,
+          "flicker": true
+        },
+        {
+          "set": "subway",
+          "say": "Evening. You look like you could use some luck.",
+          "speaker": "dealer",
+          "mood": "calm",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "sit",
+              "prop": "briefcase"
+            },
+            "nia": {
+              "expr": "sleep",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.15
+        },
+        {
+          "set": "subway",
+          "say": "One million dollars. | Cash.",
+          "speaker": "dealer",
+          "mood": "dramatic",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "sit",
+              "prop": "briefcase_open"
+            },
+            "nia": {
+              "expr": "shocked",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.15,
+          "sfx": "latch",
+          "shake": 0.2
+        },
+        {
+          "set": "subway",
+          "say": "Wait... is that real?",
+          "speaker": "nia",
+          "mood": "tense",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "sit",
+              "prop": "briefcase_open"
+            },
+            "nia": {
+              "expr": "shocked",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.15
+        },
+        {
+          "set": "subway",
+          "say": "It's yours. | There's just one catch.",
+          "speaker": "dealer",
+          "mood": "calm",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "sit",
+              "prop": "briefcase_open"
+            },
+            "nia": {
+              "expr": "worried",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.15
+        },
+        {
+          "set": "subway",
+          "say": "Take it... and someone you know loses everything they own.",
+          "speaker": "dealer",
+          "mood": "dramatic",
+          "cast": {
+            "dealer": {
+              "expr": "calm",
+              "pose": "sit",
+              "prop": "briefcase_open"
+            },
+            "nia": {
+              "expr": "scared",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.3,
+          "flicker": true
+        },
+        {
+          "set": "subway",
+          "say": "Don't. | You don't even know who it'll be!",
+          "speaker": "nia",
+          "mood": "panic",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "sit",
+              "prop": "briefcase_open"
+            },
+            "nia": {
+              "expr": "scared",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.15
+        }
+      ],
+      "choice": {
+        "A": "Take the money",
+        "B": "Walk away"
+      },
+      "choice_lines": {
+        "intro": "",
+        "A": "Option A... take the money.",
+        "B": "Or option B... walk away.",
+        "outro": "Comment A, or B."
+      },
+      "title": "A stranger offers you $1,000,000 😳 There's a catch (Part 1)",
+      "hook_line": "A stranger on the last train offers you a million dollars. The catch: someone you know loses everything. Do you take it? 👇",
+      "hashtags": [
+        "#million"
+      ],
+      "choice_title": "DO YOU TAKE IT?"
+    },
+    {
+      "part": 2,
+      "hook": "You chose: {winner_text}",
+      "opening": {
+        "A": [
+          {
+            "set": "apartment",
+            "say": "You take it home. | You count it twice. | It's real.",
+            "speaker": "narrator",
+            "mood": "dramatic",
+            "cast": {},
+            "dist": 0.15,
+            "table_item": "briefcase_open"
+          },
+          {
+            "set": "apartment",
+            "say": "Then your phone rings.",
+            "speaker": "narrator",
+            "mood": "tense",
+            "cast": {},
+            "dist": 0.15,
+            "table_item": "briefcase_open",
+            "phone_call": "Nia",
+            "sfx": "ring"
+          },
+          {
+            "set": "apartment",
+            "say": "My car's gone. My apartment's gone. | The landlord says I never even lived there!",
+            "speaker": "nia",
+            "mood": "panic",
+            "cast": {},
+            "dist": 0.15,
+            "table_item": "briefcase_open",
+            "phone_call": "Nia"
+          },
+          {
+            "set": "apartment",
+            "say": "Ten minutes later, she's at your door.",
+            "speaker": "narrator",
+            "mood": "tense",
+            "cast": {
+              "nia": {
+                "expr": "scared",
+                "pose": "stand"
+              }
+            },
+            "dist": 0.15,
+            "door_open": true,
+            "table_item": "briefcase_open"
+          }
+        ],
+        "B": [
+          {
+            "set": "apartment",
+            "say": "You walked away. | But the next morning, someone knocks.",
+            "speaker": "narrator",
+            "mood": "tense",
+            "cast": {},
+            "dist": 0.15
+          },
+          {
+            "set": "apartment",
+            "say": "He found me too. | And I said yes.",
+            "speaker": "nia",
+            "mood": "tense",
+            "cast": {
+              "nia": {
+                "expr": "worried",
+                "pose": "stand",
+                "prop": "briefcase"
+              }
+            },
+            "dist": 0.15,
+            "door_open": true
+          },
+          {
+            "set": "apartment",
+            "say": "Your phone buzzes. | Your bank account... zero.",
+            "speaker": "narrator",
+            "mood": "dramatic",
+            "cast": {
+              "nia": {
+                "expr": "shocked",
+                "pose": "stand",
+                "prop": "briefcase"
+              }
+            },
+            "dist": 0.15,
+            "door_open": true,
+            "shake": 0.3,
+            "sfx": "ring"
+          }
+        ]
+      },
+      "main": [
+        {
+          "set": "apartment",
+          "say": "On top of the cash, there's a gold card.",
+          "speaker": "narrator",
+          "mood": "tense",
+          "cast": {
+            "nia": {
+              "expr": "worried",
+              "pose": "stand"
+            }
+          },
+          "dist": 0.15,
+          "door_open": true,
+          "table_item": "briefcase_open"
+        },
+        {
+          "set": "apartment",
+          "say": "Sunny's Diner. | Midnight. | Come alone.",
+          "speaker": "dealer",
+          "mood": "dramatic",
+          "cast": {
+            "nia": {
+              "expr": "scared",
+              "pose": "stand"
+            }
+          },
+          "dist": 0.15,
+          "door_open": true,
+          "table_item": "briefcase_open",
+          "flicker": true
+        }
+      ],
+      "choice": {
+        "A": "Go to the diner together",
+        "B": "Go alone"
+      },
+      "choice_lines": {
+        "intro": "",
+        "A": "Option A... go to the diner together.",
+        "B": "Or option B... go alone.",
+        "outro": "Comment A, or B."
+      },
+      "title": "The stranger wasn't lying 😨 (Part 2)",
+      "hook_line": "You chose {winner_text}. Now someone has lost everything, and he wants to meet. What do you do? 👇",
+      "hashtags": [
+        "#mystery"
+      ],
+      "choice_title": "WHAT'S YOUR MOVE?",
+      "paper_title": "MIDNIGHT"
+    },
+    {
+      "part": 3,
+      "hook": "You chose: {winner_text}",
+      "opening": {
+        "A": [
+          {
+            "set": "diner",
+            "say": "You both walk in at midnight. | He's already waiting.",
+            "speaker": "narrator",
+            "mood": "tense",
+            "cast": {
+              "dealer": {
+                "expr": "smirk",
+                "pose": "sit"
+              },
+              "nia": {
+                "expr": "worried",
+                "pose": "sit"
+              }
+            },
+            "dist": 0.15
+          }
+        ],
+        "B": [
+          {
+            "set": "diner",
+            "say": "You go alone. | But Nia followed you anyway.",
+            "speaker": "narrator",
+            "mood": "tense",
+            "cast": {
+              "dealer": {
+                "expr": "smirk",
+                "pose": "sit"
+              },
+              "nia": {
+                "expr": "determined",
+                "pose": "sit"
+              }
+            },
+            "dist": 0.15
+          }
+        ]
+      },
+      "main": [
+        {
+          "set": "diner",
+          "say": "I can undo all of it. | The money, the losses. | Gone, like it never happened.",
+          "speaker": "dealer",
+          "mood": "calm",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "sit"
+            },
+            "nia": {
+              "expr": "worried",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.15
+        },
+        {
+          "set": "diner",
+          "say": "All you have to do... is sign.",
+          "speaker": "dealer",
+          "mood": "dramatic",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "offer",
+              "prop": "contract"
+            },
+            "nia": {
+              "expr": "worried",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.15,
+          "table_item": "contract"
+        },
+        {
+          "set": "diner",
+          "say": "The contract says he gets one thing of yours. | It doesn't say what.",
+          "speaker": "narrator",
+          "mood": "dramatic",
+          "cast": {
+            "dealer": {
+              "expr": "calm",
+              "pose": "offer",
+              "prop": "contract"
+            },
+            "nia": {
+              "expr": "scared",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.3,
+          "table_item": "contract"
+        },
+        {
+          "set": "diner",
+          "say": "Don't sign something you can't read!",
+          "speaker": "nia",
+          "mood": "panic",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "offer",
+              "prop": "contract"
+            },
+            "nia": {
+              "expr": "scared",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.15,
+          "table_item": "contract"
+        },
+        {
+          "set": "diner",
+          "say": "Tick tock.",
+          "speaker": "dealer",
+          "mood": "dramatic",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "offer",
+              "prop": "contract"
+            },
+            "nia": {
+              "expr": "worried",
+              "pose": "sit"
+            }
+          },
+          "dist": 0.15,
+          "table_item": "contract"
+        }
+      ],
+      "choice": {
+        "A": "Sign the contract",
+        "B": "Tear it up"
+      },
+      "choice_lines": {
+        "intro": "",
+        "A": "Option A... sign the contract.",
+        "B": "Or option B... tear it up.",
+        "outro": "Comment A, or B."
+      },
+      "title": "He came back with a second offer 💼 (Part 3)",
+      "hook_line": "You chose {winner_text}. He can undo everything, if you sign. Would you? 👇",
+      "hashtags": [
+        "#contract"
+      ],
+      "choice_title": "DO YOU SIGN?",
+      "paper_title": "THE NEW DEAL"
+    },
+    {
+      "part": 4,
+      "final": true,
+      "hook": "You chose: {winner_text}",
+      "opening": {
+        "A": [
+          {
+            "set": "diner",
+            "say": "You sign. | For one second, the ink glows gold.",
+            "speaker": "narrator",
+            "mood": "dramatic",
+            "cast": {
+              "dealer": {
+                "expr": "smirk",
+                "pose": "sit"
+              },
+              "nia": {
+                "expr": "shocked",
+                "pose": "sit"
+              }
+            },
+            "dist": 0.15,
+            "table_item": "contract",
+            "shake": 0.2
+          },
+          {
+            "set": "rooftop",
+            "say": "Then you're on a rooftop. | You don't remember climbing the stairs.",
+            "speaker": "narrator",
+            "mood": "tense",
+            "cast": {
+              "dealer": {
+                "expr": "calm",
+                "pose": "stand"
+              },
+              "nia": {
+                "expr": "scared",
+                "pose": "stand"
+              }
+            },
+            "dist": 0.25
+          }
+        ],
+        "B": [
+          {
+            "set": "diner",
+            "say": "You tear it in half. | Every light in the diner goes out.",
+            "speaker": "narrator",
+            "mood": "dramatic",
+            "cast": {
+              "dealer": {
+                "expr": "calm",
+                "pose": "sit"
+              },
+              "nia": {
+                "expr": "shocked",
+                "pose": "sit"
+              }
+            },
+            "dist": 0.15,
+            "flicker": true,
+            "shake": 0.4,
+            "sfx": "snap"
+          },
+          {
+            "set": "rooftop",
+            "say": "When they come back on, you're on a rooftop.",
+            "speaker": "narrator",
+            "mood": "tense",
+            "cast": {
+              "dealer": {
+                "expr": "calm",
+                "pose": "stand"
+              },
+              "nia": {
+                "expr": "scared",
+                "pose": "stand"
+              }
+            },
+            "dist": 0.25
+          }
+        ]
+      },
+      "main": [
+        {
+          "set": "rooftop",
+          "say": "Relax. | It was never about the money.",
+          "speaker": "dealer",
+          "mood": "calm",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "stand"
+            },
+            "nia": {
+              "expr": "worried",
+              "pose": "stand"
+            }
+          },
+          "dist": 0.15
+        },
+        {
+          "set": "rooftop",
+          "say": "I wanted to see if you'd come back for your friend. | You did.",
+          "speaker": "dealer",
+          "mood": "calm",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "wave"
+            },
+            "nia": {
+              "expr": "worried",
+              "pose": "stand"
+            }
+          },
+          "dist": 0.15
+        },
+        {
+          "set": "rooftop",
+          "say": "So we keep nothing?",
+          "speaker": "nia",
+          "mood": "tense",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "stand"
+            },
+            "nia": {
+              "expr": "worried",
+              "pose": "stand"
+            }
+          },
+          "dist": 0.15
+        },
+        {
+          "set": "rooftop",
+          "say": "You keep each other. | That's the deal.",
+          "speaker": "dealer",
+          "mood": "dramatic",
+          "cast": {
+            "dealer": {
+              "expr": "smirk",
+              "pose": "stand"
+            },
+            "nia": {
+              "expr": "calm",
+              "pose": "stand"
+            }
+          },
+          "dist": 0.15
+        },
+        {
+          "set": "rooftop",
+          "say": "And just like that... he's gone.",
+          "speaker": "narrator",
+          "mood": "dramatic",
+          "cast": {
+            "nia": {
+              "expr": "shocked",
+              "pose": "stand"
+            }
+          },
+          "dist": 0.15,
+          "flicker": true
+        },
+        {
+          "set": "rooftop",
+          "say": "Next deal: the vending machine that sells anything. | Follow.",
+          "speaker": "narrator",
+          "mood": "calm",
+          "cast": {
+            "nia": {
+              "expr": "happy",
+              "pose": "stand"
+            }
+          },
+          "dist": 0.15,
+          "endcard": true
+        }
+      ],
+      "title": "The final deal 🤝 (FINALE)",
+      "hook_line": "You chose {winner_text}. Here's how it ends.",
+      "hashtags": [
+        "#finale"
+      ]
+    }
+  ]
+}

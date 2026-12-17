@@ -136,7 +136,10 @@
         "B": "Or option B... stay and steer with half a paddle.",
         "outro": "Comment A, or B."
       },
-      "hook_line": "Your raft is drifting toward a waterfall and the paddle just snapped. What do you do? 👇"
+      "hook_line": "Your raft is drifting toward a waterfall and the paddle just snapped. What do you do? 👇",
+      "hashtags": [
+        "#raft"
+      ]
     },
     {
       "part": 2,
@@ -188,8 +191,9 @@
             "say": "You steer with half a paddle. The raft spins. Twice.",
             "cast": {
               "jade": {
-                "expr": "worried",
-                "pose": "stand"
+                "expr": "determined",
+                "pose": "grip",
+                "prop": "paddle_broken"
               },
               "marco": {
                 "expr": "scared",
@@ -205,7 +209,7 @@
             "say": "CRACK. The raft smashes into a giant rock and gets stuck",
             "cast": {
               "jade": {
-                "expr": "scared",
+                "expr": "shocked",
                 "pose": "scared"
               },
               "marco": {
@@ -276,7 +280,10 @@
         "B": "Or option B... wait for the boat.",
         "outro": "Comment A, or B."
       },
-      "hook_line": "You chose {winner_text}. Now you're stuck on a rock right before the drop. What next? 👇"
+      "hook_line": "You chose {winner_text}. Now you're stuck on a rock right before the drop. What next? 👇",
+      "hashtags": [
+        "#rescue"
+      ]
     },
     {
       "part": 3,
@@ -412,7 +419,10 @@
         "B": "Or option B... scream for help.",
         "outro": "Comment A, or B."
       },
-      "hook_line": "You chose {winner_text}. And now you're BEHIND the waterfall. What do you do? 👇"
+      "hook_line": "You chose {winner_text}. And now you're BEHIND the waterfall. What do you do? 👇",
+      "hashtags": [
+        "#cave"
+      ]
     },
     {
       "part": 4,
@@ -536,7 +546,10 @@
         }
       ],
       "title": "Did we survive the waterfall? 🌊 (FINALE)",
-      "hook_line": "You chose {winner_text}. Here's how it ends."
+      "hook_line": "You chose {winner_text}. Here's how it ends.",
+      "hashtags": [
+        "#finale"
+      ]
     }
   ],
   "channel": "aorbpov",
@@ -554,7 +567,14 @@
     "#whatwouldyoudo",
     "#storytime",
     "#waterfall",
-    "#wouldyourather"
+    "#wouldyourather",
+    "#choices",
+    "#interactivestory",
+    "#chooseyourownadventure",
+    "#animatedstory",
+    "#povstory",
+    "#cartoon",
+    "#youdecide"
   ],
   "tags": [
     "waterfall pov",

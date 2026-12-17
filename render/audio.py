@@ -29,7 +29,16 @@ VOICES = {
     "narrator": [("af_heart", 1.0)],
     "jade": [("af_bella", 0.8), ("af_nicole", 0.2)],
     "marco": [("am_michael", 0.55), ("am_fenrir", 0.25), ("am_puck", 0.2)],
+    # Take the Deal? (series themes can override these)
+    "dealer": [("bm_george", 0.7), ("bm_fable", 0.3)],
+    "nia": [("af_sky", 0.7), ("af_nova", 0.3)],
+    # The Elevator
+    "maya": [("af_jessica", 0.6), ("af_kore", 0.4)],
+    "dez": [("am_liam", 0.6), ("am_eric", 0.4)],
+    "halden": [("af_alloy", 0.8), ("af_nova", 0.2)],
 }
+CITY_SETS = ("subway", "diner", "apartment", "rooftop", "elevator", "shaft", "office", "lobby")
+RADIO = ("halden",)  # voices that come through a speaker
 MOOD_SPEED = {"calm": 0.97, "tense": 1.03, "panic": 1.1, "dramatic": 0.9}
 PAUSE_AFTER = {"...": 0.42, "\u2026": 0.42, ".": 0.26, "!": 0.2, "?": 0.3, "|": 0.5, ":": 0.18}
 KEEP_CAPS = {"A", "B", "I", "OK"}
@@ -161,7 +170,7 @@ def _synth(text, who, speed):
     except Exception as e:  # voice list failed: stay on Kokoro
         print(f"ElevenLabs unavailable ({e}); using Kokoro")
     engine = f"el:{el_id}" if el_id else "kokoro"
-    key = hashlib.sha1(f"v2|{engine}|{who}|{speed}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"v2|{engine}|{who}|{VOICES.get(who)}|{speed}|{text}".encode()).hexdigest()[:16]
     f = CACHE / f"{key}.wav"
     if f.exists():
         a, _ = sf.read(f, dtype="float32")
@@ -173,7 +182,9 @@ def _synth(text, who, speed):
         except Exception as e:
             print(f"ElevenLabs call failed ({e}); using Kokoro for: {text[:40]}")
     if a is None:
-        a, _ = _model().create(text, voice=_style(who), speed=speed, lang="en-us")
+        first = (VOICES.get(who) or [(who, 1.0)])[0][0]
+        lang = "en-gb" if first[:2] in ("bf", "bm") else "en-us"
+        a, _ = _model().create(text, voice=_style(who), speed=speed, lang=lang)
     a = np.asarray(a, dtype=np.float32)
     nz = np.where(np.abs(a) > 0.008)[0]
     if len(nz):
@@ -205,7 +216,15 @@ def speak(text, who="narrator", mood="tense"):
             t += pause
     if not parts:
         return np.zeros(1, np.float32), [], []
-    return np.concatenate(parts), words, times
+    out = np.concatenate(parts)
+    if who in RADIO:  # small speaker: band-limited, slightly crushed, a short metallic echo
+        r = _bp(out, 350, 3600)
+        r = np.tanh(r * 3.0) / 3.0 * 1.4
+        echo = np.zeros_like(r)
+        d = int(0.045 * SR)
+        echo[d:] = r[:-d] * 0.35
+        out = (r + echo).astype(np.float32)
+    return out, words, times
 
 
 def envelope(a, fps):
@@ -232,7 +251,7 @@ def _bp(x, lo, hi):
     return lfilter(b, a, x)
 
 
-def mix(total, scenes, starts, durs, vo_clips, choice_index=None, seed=7):
+def mix(total, scenes, starts, durs, vo_clips, choice_index=None, seed=7, tick=False):
     """Build the full soundtrack.
 
     vo_clips: list of (start_seconds, samples). scenes carry set/dist/sfx.
@@ -264,6 +283,48 @@ def mix(total, scenes, starts, durs, vo_clips, choice_index=None, seed=7):
     falls /= np.abs(falls).max() + 1e-9
     amb = river * level + falls * roar
 
+    # --- city beds for the night sets: train rumble, room hum, rooftop wind ---
+    beds = {k: np.zeros(n) for k in CITY_SETS}
+    for sc, st, du in zip(scenes, starts, durs):
+        if sc["set"] in beds:
+            beds[sc["set"]][int(st * SR):int((st + du) * SR)] = 1.0
+    if any(b.any() for b in beds.values()):
+        city = np.zeros(n)
+        smooth = np.ones(SR // 3) / (SR // 3)
+        for name in beds:
+            beds[name] = np.convolve(beds[name], smooth, "same")
+        # cancel the river where a city set plays
+        cityness = np.clip(sum(beds.values()), 0, 1)
+        amb *= 1 - cityness
+        rumble = _lp(rng.standard_normal(n), 140, 3)
+        rumble /= np.abs(rumble).max() + 1e-9
+        clack = np.zeros(n)
+        for c0 in np.arange(0, n, int(0.83 * SR)):
+            for off in (0, int(0.13 * SR)):
+                L = int(0.06 * SR)
+                a0 = c0 + off
+                hit = rng.standard_normal(L) * np.exp(-np.arange(L) / (0.01 * SR))
+                clack[a0:a0 + L] += _bp(hit, 300, 2000)[: n - a0] if a0 < n else 0
+        city += beds["subway"] * (rumble * 0.9 + clack * 0.5 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.3 * t)))
+        hum = 0.25 * np.sin(2 * np.pi * 60 * t) + 0.12 * np.sin(2 * np.pi * 120 * t)
+        murmur = _bp(rng.standard_normal(n), 250, 1200)
+        murmur /= np.abs(murmur).max() + 1e-9
+        city += beds["diner"] * (hum * 0.5 + murmur * 0.35 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.17 * t)))
+        city += beds["apartment"] * (hum * 0.3 + _lp(rng.standard_normal(n), 300) * 0.4)
+        wind = _bp(rng.standard_normal(n), 150, 900)
+        wind /= np.abs(wind).max() + 1e-9
+        city += beds["rooftop"] * wind * (0.5 + 0.4 * np.sin(2 * np.pi * 0.11 * t) ** 2)
+        fan = _lp(rng.standard_normal(n), 500)
+        fan /= np.abs(fan).max() + 1e-9
+        city += beds["elevator"] * (hum * 0.35 + fan * 0.35)
+        howl = _bp(rng.standard_normal(n), 90, 500)
+        howl /= np.abs(howl).max() + 1e-9
+        city += beds["shaft"] * howl * (0.6 + 0.4 * np.sin(2 * np.pi * 0.09 * t))
+        buzz = 0.18 * np.sign(np.sin(2 * np.pi * 120 * t)) * 0.3 + hum * 0.2
+        city += beds["office"] * (buzz * 0.5 + fan * 0.15)
+        city += beds["lobby"] * (fan * 0.25 + murmur * 0.1)
+        amb += city * 0.45
+
     # --- tension drone ---
     tension = np.convolve(roar + level, k, "same")
     drone = (np.sin(2 * np.pi * 55 * t) + 0.6 * np.sin(2 * np.pi * 82.4 * t)
@@ -286,6 +347,54 @@ def mix(total, scenes, starts, durs, vo_clips, choice_index=None, seed=7):
             thump = np.sin(2 * np.pi * 90 * np.arange(L) / SR) * np.exp(-np.arange(L) / (0.06 * SR))
             s0 = a + int(0.05 * SR)
             sfx[s0:s0 + L] += (crack * 0.9 + thump * 0.6)[: n - s0]
+        if sc.get("sfx") == "latch":  # briefcase clasps: two sharp clicks
+            for off in (0.05, 0.22):
+                L = int(0.05 * SR)
+                c = rng.standard_normal(L) * np.exp(-np.arange(L) / (0.004 * SR))
+                s0 = a + int(off * SR)
+                sfx[s0:s0 + L] += (_bp(c, 1500, 6000) * 1.2)[: n - s0]
+        if sc.get("sfx") == "ring":  # phone ringing
+            for b0 in (0.0, 0.6):
+                L = int(0.45 * SR)
+                tt = np.arange(L) / SR
+                rg = (np.sin(2 * np.pi * 440 * tt) + np.sin(2 * np.pi * 480 * tt)) * 0.12
+                rg *= (np.sin(2 * np.pi * 20 * tt) > 0)
+                s0 = a + int(b0 * SR)
+                sfx[s0:s0 + L] += rg[: n - s0]
+        if sc.get("text"):  # phone notification for a rule text
+            for off, hz in ((0.3, 1760), (0.42, 2349)):
+                L = int(0.09 * SR)
+                tt = np.arange(L) / SR
+                blip = np.sin(2 * np.pi * hz * tt) * np.exp(-tt / 0.04) * 0.2
+                s0 = a + int(off * SR)
+                sfx[s0:s0 + L] += blip[: max(0, n - s0)]
+        if sc.get("sfx") == "ding":  # elevator bell
+            L = int(1.4 * SR)
+            tt = np.arange(L) / SR
+            bell = (np.sin(2 * np.pi * 1318 * tt) + 0.5 * np.sin(2 * np.pi * 2637 * tt)) * np.exp(-tt / 0.45) * 0.22
+            s0 = a + int(0.1 * SR)
+            sfx[s0:s0 + L] += bell[: max(0, n - s0)]
+        if sc.get("sfx") == "jolt":  # metal bang + screech
+            L = int(1.2 * SR)
+            tt = np.arange(L) / SR
+            bang = rng.standard_normal(L) * np.exp(-tt / 0.05) * 0.9 + np.sin(2 * np.pi * 60 * tt) * np.exp(-tt / 0.3) * 0.8
+            scr = np.sin(2 * np.pi * (2400 + 600 * np.sin(2 * np.pi * 3 * tt)) * tt) * np.exp(-tt / 0.4) * 0.12
+            sfx[a:a + L] += (bang + scr)[: max(0, n - a)]
+        if sc.get("sfx") == "alarm":  # alarm bell
+            L = int(2.2 * SR)
+            tt = np.arange(L) / SR
+            al = np.sin(2 * np.pi * 900 * tt) * (np.sin(2 * np.pi * 25 * tt) > 0) * 0.16
+            sfx[a:a + L] += al[: max(0, n - a)]
+        if sc.get("sfx") == "buzz":  # package buzzing / glitch
+            L = int(1.0 * SR)
+            tt = np.arange(L) / SR
+            bz = np.sign(np.sin(2 * np.pi * 140 * tt)) * (np.sin(2 * np.pi * 3 * tt) > 0) * 0.12
+            sfx[a:a + L] += bz[: max(0, n - a)]
+        if sc.get("sfx") == "creak":  # cables groaning
+            L = int(1.6 * SR)
+            tt = np.arange(L) / SR
+            cr = _bp(rng.standard_normal(L), 120, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * tt)) * np.exp(-tt / 0.8)
+            sfx[a:a + L] += (cr * 0.6)[: max(0, n - a)]
         if sc.get("sfx") == "splash":
             L = int(0.8 * SR)
             sp = _bp(rng.standard_normal(L), 200, 4000) * np.exp(-np.arange(L) / (0.2 * SR))
@@ -293,9 +402,10 @@ def mix(total, scenes, starts, durs, vo_clips, choice_index=None, seed=7):
     if choice_index is not None:
         a = int(starts[choice_index] * SR)
         b = int((starts[choice_index] + durs[choice_index]) * SR)
-        for tk in np.arange(a, b, int(0.5 * SR)):
+        for j, tk in enumerate(np.arange(a, b, int(0.5 * SR))):
             L = int(0.04 * SR)
-            click = np.sin(2 * np.pi * 1900 * np.arange(L) / SR) * np.exp(-np.arange(L) / (0.006 * SR))
+            hz = (1500 if j % 2 == 0 else 1150) if tick else 1900  # tick-tock of a pocket watch
+            click = np.sin(2 * np.pi * hz * np.arange(L) / SR) * np.exp(-np.arange(L) / (0.006 * SR))
             sfx[tk:tk + L] += (click * 0.35)[: n - tk]
 
     # --- voice, with ducking ---

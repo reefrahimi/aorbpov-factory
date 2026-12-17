@@ -7,7 +7,7 @@ Each run: count A/B votes on the last Short, render the next part with the winni
 branch, upload it, and save progress in state/<channel>.json. When a series ends, the
 next file in series/<channel>/ (alphabetical) starts on the following run.
 """
-import argparse, json, os, random, sys
+import argparse, datetime, json, os, random, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,9 +38,15 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--branch", choices=["A", "B"], help="force a branch (dry runs)")
     ap.add_argument("--privacy", default=os.environ.get("YT_PRIVACY", "public"))
+    ap.add_argument("--once-per-day", action="store_true",
+                    help="skip if a part was already posted today (Pacific time); used by the backup schedules")
     a = ap.parse_args()
 
     state_path, st = load_state(a.channel)
+    today = (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date().isoformat()
+    if a.once_per_day and st.get("last_post_date") == today:
+        print(f"[{a.channel}] already posted today ({today}); nothing to do")
+        return
     if not st["series"]:
         st["series"] = pick_series(a.channel, st)
         st["next_part"] = 1
@@ -71,7 +77,8 @@ def main():
 
     out = ROOT / "out" / f"{a.channel}-{series_path.stem}-p{n}{branch or ''}.mp4"
     out.parent.mkdir(exist_ok=True)
-    R.render(str(series_path), n, branch, str(out))
+    R.render(str(series_path), n, branch, str(out),
+             extra={"shoutout": top_voter, "votes": votes} if votes else None)
 
     def fill(s):
         return s.replace("{winner_text}", winner_text.lower()).replace("{winner}", branch or "")
@@ -109,6 +116,7 @@ def main():
         print(f"[{a.channel}] playlist skipped: {e}")
     st["log"].append({"series": st["series"], "part": n, "branch": branch, "video": video["id"]})
     st["last_video_id"] = video["id"]
+    st["last_post_date"] = (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date().isoformat()
     if part.get("final"):
         st["done"].append(st["series"])
         st["series"], st["next_part"] = None, 1

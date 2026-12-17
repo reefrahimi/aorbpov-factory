@@ -10,6 +10,9 @@ BASE_TAGS = ["pov", "pov animation", "what would you do", "would you rather", "c
              "interactive story", "animated story", "storytime", "you decide", "a or b", "shorts"]
 
 
+MAX_HASHTAGS = 30  # YouTube ignores every hashtag on a video with more than 60
+
+
 def title(series, part, fill):
     t = fill(part["title"]).replace("#shorts", "").strip()
     if len(t) + 8 <= 100:
@@ -38,13 +41,13 @@ def description(series, part, fill, channel, prev_links, playlist_url, votes=Non
     if playlist_url:
         lines += ["", f"Watch the whole series in order: {playlist_url}"]
     lines += ["", f"Follow @{channel} so you don't miss the next part.", ""]
-    tags = series.get("hashtags", [])
+    tags = series.get("hashtags", []) + part.get("hashtags", [])
     seen, ordered = set(), []
     for h in tags + BASE_HASHTAGS:
         if h.lower() not in seen:
             seen.add(h.lower())
             ordered.append(h)
-    lines.append(" ".join(ordered[:12]))
+    lines.append(" ".join(ordered[:MAX_HASHTAGS]))  # well under YouTube's limit; past 60 it ignores them all
     return "\n".join(lines)[:5000]
 
 

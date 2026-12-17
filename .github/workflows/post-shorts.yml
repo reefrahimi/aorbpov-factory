@@ -5,7 +5,9 @@ name: Post Shorts
 on:
   schedule:
     - cron: "17 17 * * *"   # aorbpov (9:17 AM Pacific)
-    - cron: "41 22 * * *"   # takethedealpov (2:41 PM Pacific) - skipped until series/takethedealpov exists
+    - cron: "23 18 * * *"   # aorbpov backup (10:23 AM Pacific): posts only if 9:17 didn't
+    - cron: "47 19 * * *"   # aorbpov second backup (11:47 AM Pacific)
+    - cron: "41 22 * * *"   # takethedealpov (2:41 PM Pacific) - skipped while series/takethedealpov/PAUSED exists
     - cron: "9 2 * * *"     # chooseyourquest (6:09 PM Pacific) - skipped until series/chooseyourquest exists
   workflow_dispatch:
     inputs:
@@ -34,12 +36,16 @@ jobs:
         id: pick
         run: |
           case "${{ github.event.schedule }}" in
-            "17 17 * * *") CH=aorbpov ;;
+            "17 17 * * *"|"23 18 * * *"|"47 19 * * *") CH=aorbpov ;;
             "41 22 * * *") CH=takethedealpov ;;
             "9 2 * * *")   CH=chooseyourquest ;;
             *)             CH="${{ inputs.channel }}" ;;
           esac
           if [ ! -d "series/$CH" ]; then echo "No series folder for $CH, skipping"; CH=""; fi
+          # A channel that is built but not launched yet carries a PAUSED file: the daily slot
+          # skips it, but Run workflow by hand still works (for the private test).
+          if [ -n "$CH" ] && [ -f "series/$CH/PAUSED" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "$CH is paused, skipping"; CH=""; fi
           echo "channel=$CH" >> "$GITHUB_OUTPUT"
 
       - name: Install
@@ -47,7 +53,9 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fonts-dejavu
           mkdir -p ~/.fonts && curl -sL -o ~/.fonts/Poppins-Bold.ttf \
-            https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf && fc-cache -f
+            https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf && \
+            curl -sL -o ~/.fonts/Anton-Regular.ttf \
+            https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf && fc-cache -f
           pip install -r requirements.txt
 
       - name: Cache voice model
@@ -75,7 +83,12 @@ jobs:
           YT_REFRESH_TOKEN_CHOOSEYOURQUEST: ${{ secrets.YT_REFRESH_TOKEN_CHOOSEYOURQUEST }}
           YT_PRIVACY: ${{ inputs.privacy || 'public' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}  # optional: leave unset to use free Kokoro voices
-        run: python post/run.py --channel "${{ steps.pick.outputs.channel }}"
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python post/run.py --channel "${{ steps.pick.outputs.channel }}" --once-per-day
+          else
+            python post/run.py --channel "${{ steps.pick.outputs.channel }}"
+          fi
 
       - name: Save progress
         if: steps.pick.outputs.channel != ''

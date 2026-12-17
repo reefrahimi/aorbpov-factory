@@ -1,7 +1,7 @@
 {
-  "series": null,
-  "next_part": 1,
-  "last_video_id": "0HJS_5xFh-Y",
+  "series": "02-the-elevator.json",
+  "next_part": 2,
+  "last_video_id": "mke-ke9m0CA",
   "done": [
     "01-the-raft.json"
   ],
@@ -29,9 +29,17 @@
       "part": 4,
       "branch": "A",
       "video": "0HJS_5xFh-Y"
+    },
+    {
+      "series": "02-the-elevator.json",
+      "part": 1,
+      "branch": null,
+      "video": "mke-ke9m0CA"
     }
   ],
   "playlists": {
-    "01-the-raft.json": "PLf59-csIRm1o"
-  }
+    "01-the-raft.json": "PLf59-csIRm1o",
+    "02-the-elevator.json": "PLVGVDwsK3e3c"
+  },
+  "last_post_date": "2026-12-17"
 }

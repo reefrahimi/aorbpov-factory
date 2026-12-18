@@ -1,7 +1,7 @@
 {
   "series": "02-the-elevator.json",
-  "next_part": 2,
-  "last_video_id": "mke-ke9m0CA",
+  "next_part": 3,
+  "last_video_id": "SqKthyB8f9c",
   "done": [
     "01-the-raft.json"
   ],
@@ -35,11 +35,22 @@
       "part": 1,
       "branch": null,
       "video": "mke-ke9m0CA"
+    },
+    {
+      "series": "02-the-elevator.json",
+      "part": 2,
+      "branch": "B",
+      "video": "SqKthyB8f9c",
+      "votes_in": {
+        "A": 0,
+        "B": 0
+      },
+      "title": "Something in this building knows her name \ud83d\udc40 (Part 2) #shorts"
     }
   ],
   "playlists": {
     "01-the-raft.json": "PLf59-csIRm1o",
     "02-the-elevator.json": "PLVGVDwsK3e3c"
   },
-  "last_post_date": "2026-12-17"
+  "last_post_date": "2026-12-18"
 }

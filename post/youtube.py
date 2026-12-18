@@ -166,3 +166,20 @@ def tally_votes(token, video_id, max_pages=10, exclude_channel=None):
         if not page:
             break
     return votes, top[1]
+
+
+def video_stats(token, ids):
+    """Public numbers for up to 50 videos: views, likes, comments, and when each went up."""
+    out = {}
+    for k in range(0, len(ids), 50):
+        r = requests.get(f"{API}/videos", params={"part": "statistics,snippet,contentDetails",
+                                                  "id": ",".join(ids[k:k + 50])},
+                         headers={"Authorization": f"Bearer {token}"}, timeout=30)
+        r.raise_for_status()
+        for it in r.json().get("items", []):
+            st = it.get("statistics", {})
+            out[it["id"]] = {"views": int(st.get("viewCount", 0)), "likes": int(st.get("likeCount", 0)),
+                             "comments": int(st.get("commentCount", 0)),
+                             "published": it["snippet"].get("publishedAt"),
+                             "duration": it.get("contentDetails", {}).get("duration")}
+    return out

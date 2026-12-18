@@ -114,7 +114,19 @@ def main():
         youtube.add_to_playlist(token, playlist_id, video["id"])
     except Exception as e:
         print(f"[{a.channel}] playlist skipped: {e}")
-    st["log"].append({"series": st["series"], "part": n, "branch": branch, "video": video["id"]})
+    st["log"].append({"series": st["series"], "part": n, "branch": branch, "video": video["id"],
+                      "votes_in": votes, "title": title})
+    # Snapshot every past video's numbers so trends can be tracked from the repo alone.
+    try:
+        ids = [e["video"] for e in st["log"]]
+        stats = youtube.video_stats(token, ids)
+        sp = state_path.with_name(f"{a.channel}-stats.json")
+        hist = json.loads(sp.read_text()) if sp.exists() else []
+        hist.append({"taken": datetime.datetime.utcnow().isoformat(timespec="minutes") + "Z",
+                     "videos": [dict(e, **stats.get(e["video"], {})) for e in st["log"]]})
+        sp.write_text(json.dumps(hist[-400:], indent=1))
+    except Exception as e:
+        print(f"[{a.channel}] stats snapshot skipped: {e}")
     st["last_video_id"] = video["id"]
     st["last_post_date"] = (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date().isoformat()
     if part.get("final"):

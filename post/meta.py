@@ -36,10 +36,8 @@ def description(series, part, fill, channel, prev_links, playlist_url, votes=Non
     elif part.get("final"):
         lines += ["", "That's the finale. Thanks for steering this one.",
                   series.get("next_teaser", "A new series starts tomorrow.")]
-    if prev_links:
-        lines += ["", "Catch up:"] + [f"Part {k}: {url}" for k, url in prev_links]
-    if playlist_url:
-        lines += ["", f"Watch the whole series in order: {playlist_url}"]
+    if prev_links:  # links in Shorts descriptions aren't clickable, so name the way in instead
+        lines += ["", f"Missed Part 1? It's in the \"{series['title']}\" playlist on our channel."]
     lines += ["", f"Follow @{channel} so you don't miss the next part.", ""]
     tags = series.get("hashtags", []) + part.get("hashtags", [])
     seen, ordered = set(), []

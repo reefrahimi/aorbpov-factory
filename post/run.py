@@ -115,7 +115,7 @@ def main():
     except Exception as e:
         print(f"[{a.channel}] playlist skipped: {e}")
     st["log"].append({"series": st["series"], "part": n, "branch": branch, "video": video["id"],
-                      "votes_in": votes, "title": title})
+                      "votes_in": votes, "title": title, "experiment": part.get("experiment")})
     # Snapshot every past video's numbers so trends can be tracked from the repo alone.
     try:
         ids = [e["video"] for e in st["log"]]

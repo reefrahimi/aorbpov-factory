@@ -183,3 +183,37 @@ def video_stats(token, ids):
                              "published": it["snippet"].get("publishedAt"),
                              "duration": it.get("contentDetails", {}).get("duration")}
     return out
+
+
+def new_votes(token, video_id, exclude_channel=None, max_pages=5):
+    """Top-level A/B votes on a video: [(comment_id, letter)] newest first."""
+    out, page = [], None
+    for _ in range(max_pages):
+        params = {"part": "snippet", "videoId": video_id, "maxResults": 100,
+                  "textFormat": "plainText", "order": "time"}
+        if page:
+            params["pageToken"] = page
+        r = requests.get(f"{API}/commentThreads", params=params,
+                         headers={"Authorization": f"Bearer {token}"}, timeout=30)
+        r.raise_for_status()
+        data = r.json()
+        for item in data.get("items", []):
+            c = item["snippet"]["topLevelComment"]["snippet"]
+            author = c.get("authorChannelId", {}).get("value")
+            if exclude_channel and author == exclude_channel:
+                continue
+            text = c.get("textDisplay", "").replace("\U0001F170", "A").replace("\U0001F171", "B")
+            m = VOTE.match(text)
+            if m:
+                out.append((item["id"], m.group(1).upper()))
+        page = data.get("nextPageToken")
+        if not page:
+            break
+    return out
+
+
+def reply(token, parent_id, text):
+    r = requests.post(f"{API}/comments", params={"part": "snippet"},
+                      headers={"Authorization": f"Bearer {token}"},
+                      json={"snippet": {"parentId": parent_id, "textOriginal": text}}, timeout=30)
+    r.raise_for_status()

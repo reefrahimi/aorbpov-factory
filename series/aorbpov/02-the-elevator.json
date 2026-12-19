@@ -1242,30 +1242,7 @@
         "A": [
           {
             "set": "office",
-            "say": "You tear the tape off.",
-            "speaker": "narrator",
-            "mood": "tense",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "worried",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "worried",
-                "pose": "hold",
-                "prop": "package"
-              }
-            },
-            "era": "modern",
-            "flashlight": true,
-            "look": 0.7,
-            "pitch": -0.3,
-            "blink": true
-          },
-          {
-            "set": "office",
-            "say": "Inside: a keycard. A note. | And a *photo*.",
+            "say": "Inside: a keycard. A note. | And a *photo* of the three of you... taken *tonight*.",
             "speaker": "narrator",
             "mood": "dramatic",
             "dist": 0.15,
@@ -1285,26 +1262,6 @@
             "look": 0.7,
             "pitch": -0.3,
             "zoom": 0.12
-          },
-          {
-            "set": "office",
-            "say": "That's us. | That's the three of us in the lobby... *tonight*.",
-            "speaker": "maya",
-            "mood": "panic",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "scared",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "shocked",
-                "pose": "hold",
-                "prop": "package_open"
-              }
-            },
-            "era": "modern",
-            "flashlight": true
           },
           {
             "set": "office",
@@ -1330,7 +1287,7 @@
         "B": [
           {
             "set": "office",
-            "say": "Hey! Give that back! | Okay. Okay. Some guy paid me five hundred bucks. Cash.",
+            "say": "Hey! Okay, okay. | A guy in a hood paid me five hundred bucks to hand this to whoever got on.",
             "speaker": "dez",
             "mood": "panic",
             "dist": 0.15,
@@ -1351,69 +1308,9 @@
           },
           {
             "set": "office",
-            "say": "Ride this elevator at midnight. | Give the box to whoever gets on.",
-            "speaker": "dez",
-            "mood": "tense",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "shocked",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "worried",
-                "pose": "hold",
-                "prop": "package"
-              }
-            },
-            "era": "modern",
-            "flashlight": true
-          },
-          {
-            "set": "office",
-            "say": "Whoever gets on... | was *us*.",
+            "say": "Whoever got on... | was *us*.",
             "speaker": "maya",
             "mood": "dramatic",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "scared",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "worried",
-                "pose": "hold",
-                "prop": "package"
-              }
-            },
-            "era": "modern",
-            "flashlight": true
-          },
-          {
-            "set": "office",
-            "say": "Did you see his face? The guy who paid you?",
-            "speaker": "maya",
-            "mood": "tense",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "scared",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "worried",
-                "pose": "hold",
-                "prop": "package"
-              }
-            },
-            "era": "modern",
-            "flashlight": true
-          },
-          {
-            "set": "office",
-            "say": "No. | He never took his hood off.",
-            "speaker": "dez",
-            "mood": "tense",
             "dist": 0.15,
             "cast": {
               "maya": {
@@ -1478,7 +1375,7 @@
         },
         {
           "set": "office",
-          "say": "Thirteen and a *half*? That's not a floor. | It goes thirteen, fourteen. Nothing in between.",
+          "say": "Thirteen and a *half*? That's not a floor.",
           "speaker": "maya",
           "mood": "tense",
           "dist": 0.15,
@@ -1518,47 +1415,6 @@
         },
         {
           "set": "office",
-          "say": "And why is my name on the box? | I've never even seen you before tonight.",
-          "speaker": "maya",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "determined",
-              "pose": "hold",
-              "prop": "package_open"
-            }
-          },
-          "era": "modern",
-          "flashlight": true
-        },
-        {
-          "set": "office",
-          "say": "Both of them are looking at *you* now. | Like you're supposed to decide.",
-          "speaker": "narrator",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "determined",
-              "pose": "hold",
-              "prop": "package_open"
-            }
-          },
-          "era": "modern",
-          "flashlight": true,
-          "look": 0
-        },
-        {
-          "set": "office",
           "say": "The stairwell door is chained shut. | The only way down... is the elevator.",
           "speaker": "narrator",
           "mood": "dramatic",
@@ -1576,47 +1432,6 @@
           "era": "modern",
           "flashlight": true,
           "look": -0.5
-        },
-        {
-          "set": "elevator",
-          "say": "You step back in.",
-          "speaker": "narrator",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "scared",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "floor": 46,
-          "lights": "emergency",
-          "doors": 0.0,
-          "blink": true
-        },
-        {
-          "set": "elevator",
-          "say": "The lights flicker back on. | Just for a second.",
-          "speaker": "narrator",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "scared",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "floor": 46,
-          "lights": "flicker",
-          "doors": 0.0
         },
         {
           "set": "elevator",
@@ -1661,29 +1476,6 @@
           ],
           "look": 0.95,
           "zoom": 0.2,
-          "show_hidden": true
-        },
-        {
-          "set": "elevator",
-          "say": "That button was *not* there this morning. I ride this thing every day!",
-          "speaker": "maya",
-          "mood": "panic",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "scared",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "floor": 46,
-          "lit": [
-            "13.5",
-            "L"
-          ],
           "show_hidden": true
         },
         {
@@ -1782,30 +1574,6 @@
           "zoom": 0.1,
           "show_hidden": true,
           "text": "RULE 3: Floor 13.5 is not on any map. Come anyway."
-        },
-        {
-          "set": "elevator",
-          "say": "Somewhere above you, the cables creak.",
-          "speaker": "narrator",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "floor": 46,
-          "lit": [
-            "13.5",
-            "L"
-          ],
-          "sfx": "creak",
-          "show_hidden": true
         }
       ],
       "choice": {
@@ -1825,9 +1593,10 @@
         "#floor13"
       ],
       "recap": {
-        "A": "Previously: on a pitch-black floor forty-six, Dez's package started buzzing. Maya's name was on it. You tore it open.",
-        "B": "Previously: on a pitch-black floor forty-six, Dez's package started buzzing. Maya's name was on it. You grabbed it out of his hands."
-      }
+        "A": "Previously: Maya's name was on the box. You tore it open.",
+        "B": "Previously: Maya's name was on the box. You grabbed it."
+      },
+      "experiment": "Tight cut: about 60 s instead of 85, recap under 12 words"
     },
     {
       "part": 4,
@@ -1864,46 +1633,6 @@
           },
           {
             "set": "elevator",
-            "say": "Floor thirteen... and a *half*.",
-            "speaker": "halden",
-            "mood": "calm",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "scared",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "shocked",
-                "pose": "stand"
-              }
-            },
-            "floor": "13.5",
-            "sfx": "ding",
-            "look": 0,
-            "show_hidden": true
-          },
-          {
-            "set": "elevator",
-            "say": "The display says thirteen and a half. | This floor isn't on any map.",
-            "speaker": "narrator",
-            "mood": "dramatic",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "scared",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "shocked",
-                "pose": "stand"
-              }
-            },
-            "floor": "13.5",
-            "show_hidden": true
-          },
-          {
-            "set": "elevator",
             "say": "The doors open on a floor that shouldn't *exist*.",
             "speaker": "narrator",
             "mood": "dramatic",
@@ -1925,7 +1654,7 @@
           },
           {
             "set": "elevator",
-            "say": "That's not possible. | I've seen the blueprints. There is *nothing* between thirteen and fourteen.",
+            "say": "That's not possible. There is *nothing* between thirteen and fourteen.",
             "speaker": "maya",
             "mood": "panic",
             "dist": 0.15,
@@ -1942,58 +1671,12 @@
             "floor": "13.5",
             "doors": 0.9,
             "behind": "retro_office"
-          },
-          {
-            "set": "elevator",
-            "say": "Then what's *that*?",
-            "speaker": "dez",
-            "mood": "tense",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "shocked",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "shocked",
-                "pose": "stand"
-              }
-            },
-            "floor": "13.5",
-            "doors": 0.9,
-            "behind": "retro_office",
-            "look": 0,
-            "zoom": 0.15
           }
         ],
         "B": [
           {
             "set": "elevator",
-            "say": "You hit Lobby.",
-            "speaker": "narrator",
-            "mood": "tense",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "worried",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "determined",
-                "pose": "stand"
-              }
-            },
-            "floor_from": 46,
-            "floor_to": 1,
-            "dir": "down",
-            "lit": [
-              "L"
-            ],
-            "blink": true
-          },
-          {
-            "set": "elevator",
-            "say": "Lobby... | B one... B two... B three. | It doesn't stop.",
+            "say": "Lobby... B one... B two... | It doesn't stop.",
             "speaker": "narrator",
             "mood": "panic",
             "dist": 0.15,
@@ -2018,27 +1701,7 @@
           },
           {
             "set": "elevator",
-            "say": "We passed the lobby! Why are we still going down?!",
-            "speaker": "maya",
-            "mood": "panic",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "scared",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "shocked",
-                "pose": "stand"
-              }
-            },
-            "floor": "B3",
-            "lights": "emergency",
-            "shake": 0.3
-          },
-          {
-            "set": "elevator",
-            "say": "The doors open on bare concrete. | And a sign painted in red... *thirteen and a half*.",
+            "say": "The doors open on a red sign... *thirteen and a half*.",
             "speaker": "narrator",
             "mood": "dramatic",
             "dist": 0.15,
@@ -2057,33 +1720,13 @@
             "behind": "basement",
             "zoom": 0.15,
             "sfx": "ding"
-          },
-          {
-            "set": "elevator",
-            "say": "Up a hidden staircase... you end up on the same floor anyway.",
-            "speaker": "narrator",
-            "mood": "tense",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "worried",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "worried",
-                "pose": "stand"
-              }
-            },
-            "floor": "B3",
-            "doors": 0.9,
-            "behind": "basement"
           }
         ]
       },
       "main": [
         {
           "set": "office",
-          "say": "Old desks. Old computers. | Every clock stopped at *eleven fifty-eight*.",
+          "say": "Old desks. Dust. | Every clock stopped at *eleven fifty-eight*.",
           "speaker": "narrator",
           "mood": "dramatic",
           "dist": 0.15,
@@ -2101,42 +1744,6 @@
           "blink": true,
           "look": -0.6,
           "pitch": 0.2
-        },
-        {
-          "set": "office",
-          "say": "This place has been sealed up for, like, forty years.",
-          "speaker": "dez",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "era": "retro"
-        },
-        {
-          "set": "office",
-          "say": "There's dust on everything. | Nobody has been up here in decades.",
-          "speaker": "maya",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "era": "retro"
         },
         {
           "set": "office",
@@ -2183,46 +1790,7 @@
         },
         {
           "set": "office",
-          "say": "Halden? | You're not supposed to be able to *do* this.",
-          "speaker": "maya",
-          "mood": "panic",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "shocked",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "era": "retro",
-          "screen": "face"
-        },
-        {
-          "set": "office",
-          "say": "Wait. *Supposed to*? | How would you know what it's supposed to do?",
-          "speaker": "dez",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "determined",
-              "pose": "point"
-            }
-          },
-          "era": "retro",
-          "screen": "face",
-          "prompt": "Who's lying?"
-        },
-        {
-          "set": "office",
-          "say": "Because... I'm not an intern. | I *built* Halden.",
+          "say": "Halden?! | I'm... not an intern. | I *built* Halden.",
           "speaker": "maya",
           "mood": "dramatic",
           "dist": 0.15,
@@ -2238,7 +1806,8 @@
           },
           "era": "retro",
           "screen": "face",
-          "zoom": 0.1
+          "zoom": 0.1,
+          "prompt": "Who's been lying?"
         },
         {
           "set": "office",
@@ -2280,26 +1849,6 @@
           "screen": "countdown",
           "countdown": 180,
           "look": 0
-        },
-        {
-          "set": "office",
-          "say": "It controls every door, every light, every elevator in this building.",
-          "speaker": "maya",
-          "mood": "panic",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "scared",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "era": "retro",
-          "screen": "countdown",
-          "countdown": 176
         },
         {
           "set": "office",
@@ -2361,8 +1910,33 @@
         "#floor13"
       ],
       "recap": {
-        "A": "Previously: a note sent you to floor thirteen and a half, a floor that doesn't exist. You pressed the button.",
-        "B": "Previously: a note sent you to floor thirteen and a half, a floor that doesn't exist. You pressed Lobby instead."
+        "A": "Previously: you pressed thirteen and a half.",
+        "B": "Previously: you pressed Lobby. It didn't stop."
+      },
+      "experiment": "Cold open: 3-second flash-forward of the deadly deal before the recap, about 60 s",
+      "cold_open": {
+        "set": "office",
+        "say": "One of you stays here... with me. Forever.",
+        "speaker": "halden",
+        "mood": "dramatic",
+        "dist": 0.4,
+        "cast": {
+          "maya": {
+            "expr": "scared",
+            "pose": "stand"
+          },
+          "dez": {
+            "expr": "shocked",
+            "pose": "stand"
+          }
+        },
+        "era": "retro",
+        "screen": "countdown",
+        "countdown": 180,
+        "look": 0,
+        "flashforward": true,
+        "zoom": 0.15,
+        "dutch": 0.05
       }
     },
     {
@@ -2435,49 +2009,9 @@
           },
           {
             "set": "office",
-            "say": "The countdown *freezes*.",
-            "speaker": "narrator",
-            "mood": "dramatic",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "shocked",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "shocked",
-                "pose": "stand"
-              }
-            },
-            "era": "retro",
-            "screen": "countdown",
-            "countdown": 33,
-            "zoom": 0.1
-          },
-          {
-            "set": "office",
             "say": "Then I will let all three of you go. | Go home. Before I change my mind.",
             "speaker": "halden",
             "mood": "calm",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "worried",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "shocked",
-                "pose": "stand"
-              }
-            },
-            "era": "retro",
-            "screen": "face"
-          },
-          {
-            "set": "office",
-            "say": "Did it just... *save* us?",
-            "speaker": "maya",
-            "mood": "tense",
             "dist": 0.15,
             "cast": {
               "maya": {
@@ -2516,47 +2050,6 @@
             "shake": 0.5,
             "sfx": "jolt",
             "blink": true
-          },
-          {
-            "set": "office",
-            "say": "Go, go, go!",
-            "speaker": "dez",
-            "mood": "panic",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "worried",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "determined",
-                "pose": "stand"
-              }
-            },
-            "era": "retro",
-            "screen": "countdown",
-            "countdown": 40
-          },
-          {
-            "set": "office",
-            "say": "Maya finds the master switch. | Her hand is shaking.",
-            "speaker": "narrator",
-            "mood": "tense",
-            "dist": 0.15,
-            "cast": {
-              "maya": {
-                "expr": "scared",
-                "pose": "stand"
-              },
-              "dez": {
-                "expr": "worried",
-                "pose": "stand"
-              }
-            },
-            "era": "retro",
-            "screen": "countdown",
-            "countdown": 34,
-            "flashlight": true
           },
           {
             "set": "office",
@@ -2646,25 +2139,6 @@
         },
         {
           "set": "office",
-          "say": "Is it... gone?",
-          "speaker": "maya",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "scared",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "scared",
-              "pose": "stand"
-            }
-          },
-          "era": "retro",
-          "flashlight": true
-        },
-        {
-          "set": "office",
           "say": "Then... down the hall... *ding*.",
           "speaker": "narrator",
           "mood": "tense",
@@ -2705,99 +2179,7 @@
         },
         {
           "set": "elevator",
-          "say": "It's taking us down. | It's actually taking us to the lobby.",
-          "speaker": "maya",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "floor_from": 13,
-          "floor_to": 1,
-          "dir": "down",
-          "lit": [
-            "L"
-          ]
-        },
-        {
-          "set": "elevator",
-          "say": "No tricks?",
-          "speaker": "dez",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "floor_from": 10,
-          "floor_to": 3,
-          "dir": "down",
-          "lit": [
-            "L"
-          ]
-        },
-        {
-          "set": "elevator",
-          "say": "Twelve. Eleven. Ten. | Nobody says a word.",
-          "speaker": "narrator",
-          "mood": "tense",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "floor_from": 9,
-          "floor_to": 5,
-          "dir": "down",
-          "lit": [
-            "L"
-          ]
-        },
-        {
-          "set": "elevator",
-          "say": "If this thing stops one more time, I'm taking the stairs. | All sixty-four floors.",
-          "speaker": "dez",
-          "mood": "calm",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "floor_from": 5,
-          "floor_to": 3,
-          "dir": "down",
-          "lit": [
-            "L"
-          ]
-        },
-        {
-          "set": "elevator",
-          "say": "I'm sorry. | I should have told you who I was from the start.",
+          "say": "I'm sorry. I should have told you who I was.",
           "speaker": "maya",
           "mood": "calm",
           "dist": 0.15,
@@ -2821,6 +2203,30 @@
         {
           "set": "elevator",
           "say": "You think?",
+          "speaker": "dez",
+          "mood": "calm",
+          "dist": 0.15,
+          "cast": {
+            "maya": {
+              "expr": "worried",
+              "pose": "stand"
+            },
+            "dez": {
+              "expr": "worried",
+              "pose": "stand"
+            }
+          },
+          "floor_from": 3,
+          "floor_to": 2,
+          "dir": "down",
+          "lit": [
+            "L"
+          ],
+          "floor": 2
+        },
+        {
+          "set": "elevator",
+          "say": "If this thing stops one more time, I'm taking the stairs. | All sixty-four floors.",
           "speaker": "dez",
           "mood": "calm",
           "dist": 0.15,
@@ -2883,40 +2289,6 @@
           "floor": 1,
           "doors": 0.9,
           "blink": true
-        },
-        {
-          "set": "lobby",
-          "say": "I'm quitting delivery. | Forever. Starting now.",
-          "speaker": "dez",
-          "mood": "calm",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "happy",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "happy",
-              "pose": "stand"
-            }
-          }
-        },
-        {
-          "set": "lobby",
-          "say": "And I'm deleting that whole project tomorrow morning. | First thing.",
-          "speaker": "maya",
-          "mood": "calm",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "happy",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "calm",
-              "pose": "stand"
-            }
-          }
         },
         {
           "set": "lobby",
@@ -3014,25 +2386,6 @@
           "floor": "13.5",
           "doors": 0.0,
           "look": 0
-        },
-        {
-          "set": "lobby",
-          "say": "Follow, so you don't miss the next one.",
-          "speaker": "narrator",
-          "mood": "calm",
-          "dist": 0.15,
-          "cast": {
-            "maya": {
-              "expr": "worried",
-              "pose": "stand"
-            },
-            "dez": {
-              "expr": "worried",
-              "pose": "stand"
-            }
-          },
-          "floor": "13.5",
-          "endcard": true
         }
       ],
       "title": "Who stays on floor 13.5? 😱 (FINALE)",
@@ -3041,9 +2394,10 @@
         "#finale"
       ],
       "recap": {
-        "A": "Previously: Maya admitted she built Halden. Halden said one of you stays forever. You stepped forward.",
-        "B": "Previously: Maya admitted she built Halden. Halden said one of you stays forever. You chose to pull the plug."
-      }
+        "A": "Previously: Halden demanded one of you stay. You stepped forward.",
+        "B": "Previously: Halden demanded one of you stay. You went for the plug."
+      },
+      "experiment": "Tight finale: about 65 s, ends on the 13.5 sting so the loop replays"
     }
   ]
 }

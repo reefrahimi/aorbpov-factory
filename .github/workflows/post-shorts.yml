@@ -5,8 +5,11 @@ name: Post Shorts
 on:
   schedule:
     - cron: "17 17 * * *"   # aorbpov (9:17 AM Pacific)
-    - cron: "23 18 * * *"   # aorbpov backup (10:23 AM Pacific): posts only if 9:17 didn't
-    - cron: "47 19 * * *"   # aorbpov second backup (11:47 AM Pacific)
+    # GitHub sometimes delays or drops scheduled runs, so aorbpov gets a retry every hour
+    # until 9:47 PM Pacific. Each retry checks the state file and stops in seconds once
+    # today's part is up, so there's never more than one post a day.
+    - cron: "47 18-23 * * *"
+    - cron: "47 0-5 * * *"
     - cron: "41 22 * * *"   # takethedealpov (2:41 PM Pacific) - skipped while series/takethedealpov/PAUSED exists
     - cron: "9 2 * * *"     # chooseyourquest (6:09 PM Pacific) - skipped until series/chooseyourquest exists
   workflow_dispatch:
@@ -36,7 +39,7 @@ jobs:
         id: pick
         run: |
           case "${{ github.event.schedule }}" in
-            "17 17 * * *"|"23 18 * * *"|"47 19 * * *") CH=aorbpov ;;
+            "17 17 * * *"|"47 18-23 * * *"|"47 0-5 * * *") CH=aorbpov ;;
             "41 22 * * *") CH=takethedealpov ;;
             "9 2 * * *")   CH=chooseyourquest ;;
             *)             CH="${{ inputs.channel }}" ;;
@@ -46,6 +49,12 @@ jobs:
           # skips it, but Run workflow by hand still works (for the private test).
           if [ -n "$CH" ] && [ -f "series/$CH/PAUSED" ] && [ "${{ github.event_name }}" = "schedule" ]; then
             echo "$CH is paused, skipping"; CH=""; fi
+          # Retries stop here, before installing anything, if today's part already posted.
+          if [ -n "$CH" ] && [ "${{ github.event_name }}" = "schedule" ] && [ -f "state/$CH.json" ]; then
+            TODAY="$(TZ=America/Los_Angeles date +%F)"
+            LAST="$(python3 -c "import json;print(json.load(open('state/$CH.json')).get('last_post_date',''))")"
+            if [ "$LAST" = "$TODAY" ]; then echo "$CH already posted today: replying to votes only"; echo "reply=$CH" >> "$GITHUB_OUTPUT"; CH=""; fi
+          fi
           echo "channel=$CH" >> "$GITHUB_OUTPUT"
 
       - name: Install
@@ -90,11 +99,23 @@ jobs:
             python post/run.py --channel "${{ steps.pick.outputs.channel }}"
           fi
 
+      - name: Reply to new votes
+        if: steps.pick.outputs.reply != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_AORBPOV: ${{ secrets.YT_REFRESH_TOKEN_AORBPOV }}
+          YT_REFRESH_TOKEN_TAKETHEDEALPOV: ${{ secrets.YT_REFRESH_TOKEN_TAKETHEDEALPOV }}
+          YT_REFRESH_TOKEN_CHOOSEYOURQUEST: ${{ secrets.YT_REFRESH_TOKEN_CHOOSEYOURQUEST }}
+        run: |
+          pip install -q requests
+          python post/reply.py --channel "${{ steps.pick.outputs.reply }}"
+
       - name: Save progress
-        if: steps.pick.outputs.channel != ''
+        if: steps.pick.outputs.channel != '' || steps.pick.outputs.reply != ''
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
           git add state/
-          git diff --cached --quiet || git commit -m "Posted next part for ${{ steps.pick.outputs.channel }}"
+          git diff --cached --quiet || git commit -m "${{ steps.pick.outputs.channel && format('Posted next part for {0}', steps.pick.outputs.channel) || format('Replied to votes for {0}', steps.pick.outputs.reply) }}"
           git push

@@ -2441,7 +2441,7 @@ def draw_ui2(ctx, series, part, part_no, t, total, sc, lt, heading, hook, i):
         ctx.show_text(label)
     if sc.get("recap") and lt < sc.get("_dur", 99):
         draw_pill(ctx, "PREVIOUSLY...", 650, bg=(0.07, 0.07, 0.1), fg=ACCENT(), size=40)
-    first_story = 1 if series_parts_recap(part) else 0
+    first_story = (1 if series_parts_recap(part) else 0) + (1 if part.get("cold_open") else 0)
     if part_no > 1 and EXTRA.get("shoutout") and i == first_story and 0.2 < lt < 4.2 and t > 4.0:
         a_ = min(1, (lt - 0.2) / 0.3, (4.2 - lt) / 0.3)
         ctx.push_group()
@@ -2616,6 +2616,8 @@ def render(series_path, part_no, branch, out, extra=None):
         keep = {k: v for k, v in first.items() if k in ("set", "cast", "era", "floor", "lights", "view",
                                                        "behind", "doors", "screen", "countdown", "flashlight")}
         scenes.insert(0, dict(keep, say=recap, speaker="narrator", mood="tense", recap=True, dist=0.15))
+    if part.get("cold_open") and scenes:
+        scenes.insert(0, dict(part["cold_open"]))
     prev = next((p for p in series["parts"] if p["part"] == part_no - 1), None)
     winner_text = prev["choice"][branch] if (prev and branch and prev.get("choice")) else ""
     hook = part.get("hook", "").replace("{winner_text}", winner_text).replace("{winner}", branch or "").strip()

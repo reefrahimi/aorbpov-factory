@@ -54,6 +54,10 @@ jobs:
             TODAY="$(TZ=America/Los_Angeles date +%F)"
             LAST="$(python3 -c "import json;print(json.load(open('state/$CH.json')).get('last_post_date',''))")"
             if [ "$LAST" = "$TODAY" ]; then echo "$CH already posted today: replying to votes only"; echo "reply=$CH" >> "$GITHUB_OUTPUT"; CH=""; fi
+            # GitHub can start a scheduled run hours late. Never post between midnight and
+            # 9 AM Pacific: a late run from last night would otherwise post at 2 AM.
+            HOUR="$(TZ=America/Los_Angeles date +%-H)"
+            if [ -n "$CH" ] && [ "$HOUR" -lt 9 ]; then echo "Too early in Pacific time ($HOUR:00), waiting for the 9:17 slot"; echo "reply=$CH" >> "$GITHUB_OUTPUT"; CH=""; fi
           fi
           echo "channel=$CH" >> "$GITHUB_OUTPUT"
 

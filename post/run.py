@@ -44,6 +44,9 @@ def main():
 
     state_path, st = load_state(a.channel)
     today = (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date().isoformat()
+    if a.once_per_day and (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).hour < 9:
+        print(f"[{a.channel}] before 9 AM Pacific, not posting yet")
+        return
     if a.once_per_day and st.get("last_post_date") == today:
         print(f"[{a.channel}] already posted today ({today}); nothing to do")
         return

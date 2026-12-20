@@ -1,7 +1,7 @@
 {
   "series": "02-the-elevator.json",
-  "next_part": 4,
-  "last_video_id": "9rnCo9Z46T0",
+  "next_part": 5,
+  "last_video_id": "-pxt4Vmn3sg",
   "done": [
     "01-the-raft.json"
   ],
@@ -58,11 +58,23 @@
       },
       "title": "There's no floor 13.5 in this building\u2026 right? \ud83d\ude33 (Part 3) #shorts",
       "experiment": "Tight cut: about 60 s instead of 85, recap under 12 words"
+    },
+    {
+      "series": "02-the-elevator.json",
+      "part": 4,
+      "branch": "B",
+      "video": "-pxt4Vmn3sg",
+      "votes_in": {
+        "A": 0,
+        "B": 0
+      },
+      "title": "We found the floor that shouldn't exist \ud83d\udeaa (Part 4) #shorts",
+      "experiment": "Cold open: 3-second flash-forward of the deadly deal before the recap, about 60 s"
     }
   ],
   "playlists": {
     "01-the-raft.json": "PLf59-csIRm1o",
     "02-the-elevator.json": "PLVGVDwsK3e3c"
   },
-  "last_post_date": "2026-12-19"
+  "last_post_date": "2026-12-20"
 }

@@ -277,5 +277,132 @@
     "duration": "P0D"
    }
   ]
+ },
+ {
+  "taken": "2026-12-21T23:38Z",
+  "videos": [
+   {
+    "series": "01-the-raft.json",
+    "part": 1,
+    "branch": null,
+    "video": "ZhfomphPPC4",
+    "views": 1135,
+    "likes": 12,
+    "comments": 2,
+    "published": "2026-12-14T05:55:37Z",
+    "duration": "PT29S"
+   },
+   {
+    "series": "01-the-raft.json",
+    "part": 2,
+    "branch": "A",
+    "video": "rFEUe_eiesA",
+    "views": 771,
+    "likes": 3,
+    "comments": 1,
+    "published": "2026-12-14T18:35:02Z",
+    "duration": "PT24S"
+   },
+   {
+    "series": "01-the-raft.json",
+    "part": 3,
+    "branch": "B",
+    "video": "dYIwtjL7kX4",
+    "views": 637,
+    "likes": 6,
+    "comments": 1,
+    "published": "2026-12-15T13:21:04Z",
+    "duration": "PT24S"
+   },
+   {
+    "series": "01-the-raft.json",
+    "part": 4,
+    "branch": "A",
+    "video": "0HJS_5xFh-Y",
+    "views": 410,
+    "likes": 1,
+    "comments": 1,
+    "published": "2026-12-16T08:05:48Z",
+    "duration": "PT17S"
+   },
+   {
+    "series": "02-the-elevator.json",
+    "part": 1,
+    "branch": null,
+    "video": "mke-ke9m0CA",
+    "views": 528,
+    "likes": 3,
+    "comments": 1,
+    "published": "2026-12-17T23:13:46Z",
+    "duration": "PT1M26S"
+   },
+   {
+    "series": "02-the-elevator.json",
+    "part": 2,
+    "branch": "B",
+    "video": "SqKthyB8f9c",
+    "votes_in": {
+     "A": 0,
+     "B": 0
+    },
+    "title": "Something in this building knows her name \ud83d\udc40 (Part 2) #shorts",
+    "views": 326,
+    "likes": 3,
+    "comments": 1,
+    "published": "2026-12-18T20:15:53Z",
+    "duration": "PT1M28S"
+   },
+   {
+    "series": "02-the-elevator.json",
+    "part": 3,
+    "branch": "B",
+    "video": "9rnCo9Z46T0",
+    "votes_in": {
+     "A": 0,
+     "B": 0
+    },
+    "title": "There's no floor 13.5 in this building\u2026 right? \ud83d\ude33 (Part 3) #shorts",
+    "experiment": "Tight cut: about 60 s instead of 85, recap under 12 words",
+    "views": 2,
+    "likes": 0,
+    "comments": 1,
+    "published": "2026-12-19T10:24:09Z",
+    "duration": "PT59S"
+   },
+   {
+    "series": "02-the-elevator.json",
+    "part": 4,
+    "branch": "B",
+    "video": "-pxt4Vmn3sg",
+    "votes_in": {
+     "A": 0,
+     "B": 0
+    },
+    "title": "We found the floor that shouldn't exist \ud83d\udeaa (Part 4) #shorts",
+    "experiment": "Cold open: 3-second flash-forward of the deadly deal before the recap, about 60 s",
+    "views": 0,
+    "likes": 0,
+    "comments": 1,
+    "published": "2026-12-20T20:36:47Z",
+    "duration": "PT59S"
+   },
+   {
+    "series": "02-the-elevator.json",
+    "part": 5,
+    "branch": "B",
+    "video": "hr16Nvw199k",
+    "votes_in": {
+     "A": 0,
+     "B": 0
+    },
+    "title": "Who stays on floor 13.5? \ud83d\ude31 (FINALE) #shorts",
+    "experiment": "Tight finale: about 65 s, ends on the 13.5 sting so the loop replays",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "published": "2026-12-21T23:38:29Z",
+    "duration": "P0D"
+   }
+  ]
  }
 ]

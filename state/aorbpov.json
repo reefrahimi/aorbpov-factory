@@ -1,9 +1,10 @@
 {
-  "series": "02-the-elevator.json",
-  "next_part": 5,
-  "last_video_id": "-pxt4Vmn3sg",
+  "series": null,
+  "next_part": 1,
+  "last_video_id": "hr16Nvw199k",
   "done": [
-    "01-the-raft.json"
+    "01-the-raft.json",
+    "02-the-elevator.json"
   ],
   "log": [
     {
@@ -70,11 +71,23 @@
       },
       "title": "We found the floor that shouldn't exist \ud83d\udeaa (Part 4) #shorts",
       "experiment": "Cold open: 3-second flash-forward of the deadly deal before the recap, about 60 s"
+    },
+    {
+      "series": "02-the-elevator.json",
+      "part": 5,
+      "branch": "B",
+      "video": "hr16Nvw199k",
+      "votes_in": {
+        "A": 0,
+        "B": 0
+      },
+      "title": "Who stays on floor 13.5? \ud83d\ude31 (FINALE) #shorts",
+      "experiment": "Tight finale: about 65 s, ends on the 13.5 sting so the loop replays"
     }
   ],
   "playlists": {
     "01-the-raft.json": "PLf59-csIRm1o",
     "02-the-elevator.json": "PLVGVDwsK3e3c"
   },
-  "last_post_date": "2026-12-20"
+  "last_post_date": "2026-12-21"
 }

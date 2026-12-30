@@ -1,7 +1,7 @@
 {
   "series": "03-daily-dilemma.json",
-  "next_part": 2,
-  "last_video_id": "rIe7Ar4JJaA",
+  "next_part": 3,
+  "last_video_id": "P0IDTwLkzks",
   "done": [
     "01-the-raft.json",
     "02-the-elevator.json"
@@ -92,6 +92,18 @@
       "votes_in": null,
       "title": "Someone knocked at 3 AM using my roommate's voice \ud83d\ude28 #shorts",
       "experiment": "Standalone 1: no part numbers, ~50 s, cold open"
+    },
+    {
+      "series": "03-daily-dilemma.json",
+      "part": 2,
+      "branch": "B",
+      "video": "P0IDTwLkzks",
+      "votes_in": {
+        "A": 0,
+        "B": 0
+      },
+      "title": "The last train only lets ONE person off \ud83d\ude87 #shorts",
+      "experiment": "Standalone 2: payoff of yesterday's vote in the first 8 s"
     }
   ],
   "playlists": {
@@ -99,5 +111,5 @@
     "02-the-elevator.json": "PLVGVDwsK3e3c",
     "03-daily-dilemma.json": "PLNNiCh-HBjME"
   },
-  "last_post_date": "2026-12-29"
+  "last_post_date": "2026-12-30"
 }

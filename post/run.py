@@ -59,7 +59,10 @@ def main():
     series_path = ROOT / "series" / a.channel / st["series"]
     series = json.loads(series_path.read_text())
     n = st["next_part"]
-    part = next(p for p in series["parts"] if p["part"] == n)
+    part = next((p for p in series["parts"] if p["part"] == n), None)
+    if part is None:
+        print(f"[{a.channel}] {st['series']} has no episode {n} yet. Add more episodes to keep posting.")
+        return
 
     token = None if a.dry_run else __import__("youtube").access_token(a.channel)
     me = None if a.dry_run else __import__("youtube").own_channel_id(token)
@@ -106,7 +109,7 @@ def main():
     print(f"[{a.channel}] uploaded https://youtube.com/shorts/{video['id']}")
     # Extras that help discovery; a failure here never undoes the upload.
     try:
-        youtube.post_comment(token, video["id"], meta.vote_comment(part))
+        youtube.post_comment(token, video["id"], meta.vote_comment(part, series))
     except Exception as e:
         print(f"[{a.channel}] vote comment skipped: {e}")
     try:

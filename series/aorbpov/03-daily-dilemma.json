@@ -1,0 +1,1573 @@
+{
+ "series_id": "daily-dilemma",
+ "title": "Daily Dilemma",
+ "channel": "aorbpov",
+ "format": "standalone",
+ "cast": [
+  "maya",
+  "dez",
+  "dealer",
+  "halden"
+ ],
+ "narrator_voice": "af_heart",
+ "pov": "POV: you have to choose",
+ "theme": {
+  "ui": 2,
+  "swivel": {
+   "maya": -290,
+   "dez": 290,
+   "dealer": -40
+  },
+  "deadline": "Votes close tomorrow, 9 AM PT",
+  "names": {
+   "dealer": "stranger",
+   "halden": "speaker"
+  }
+ },
+ "hashtags": [
+  "#shorts",
+  "#pov",
+  "#whatwouldyoudo",
+  "#wouldyourather",
+  "#animation",
+  "#storytime",
+  "#choices",
+  "#interactivestory",
+  "#chooseyourownadventure",
+  "#animatedstory",
+  "#povstory",
+  "#youdecide",
+  "#cartoon",
+  "#scary",
+  "#mystery",
+  "#thriller",
+  "#plottwist",
+  "#story",
+  "#shortstory",
+  "#dilemma",
+  "#aorb",
+  "#animationstory",
+  "#horrorstory",
+  "#viral",
+  "#fyp"
+ ],
+ "tags": [
+  "what would you do",
+  "pov animation",
+  "would you rather",
+  "a or b",
+  "daily dilemma",
+  "choose your own adventure",
+  "interactive story",
+  "animated horror story",
+  "creepy pov",
+  "you decide"
+ ],
+ "next_teaser": "New dilemma tomorrow.",
+ "parts": [
+  {
+   "part": 1,
+   "pov": "POV: someone knocks at 3 AM using your roommate's voice",
+   "tag": "TONIGHT'S DILEMMA",
+   "title": "Someone knocked at 3 AM using my roommate's voice 😨",
+   "hook_line": "It sounds exactly like her. She's standing right next to you. What do you do? 👇",
+   "cold_open": {
+    "set": "apartment",
+    "say": "The doorknob starts to *turn*.",
+    "speaker": "narrator",
+    "mood": "dramatic",
+    "dist": 0.15,
+    "cast": {
+     "maya": {
+      "expr": "scared",
+      "pose": "stand"
+     }
+    },
+    "look": 0,
+    "zoom": 0.15,
+    "shake": 0.3,
+    "sfx": "creak",
+    "flashforward": true,
+    "dutch": 0.05
+   },
+   "main": [
+    {
+     "set": "apartment",
+     "say": "Three A.M. | *Knock. Knock. Knock.*",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "sleep",
+       "pose": "sit"
+      }
+     },
+     "flicker": true,
+     "blink": true
+    },
+    {
+     "set": "apartment",
+     "say": "Hey, it's me! I forgot my keys. | Let me in?",
+     "speaker": "maya",
+     "mood": "calm",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "sleep",
+       "pose": "sit"
+      }
+     },
+     "look": 0
+    },
+    {
+     "set": "apartment",
+     "say": "That's *Maya's* voice. | But Maya is right here. Asleep on the couch.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "sleep",
+       "pose": "sit"
+      }
+     },
+     "look": 0.9
+    },
+    {
+     "set": "apartment",
+     "say": "Huh? Who's at the door?",
+     "speaker": "maya",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "shocked",
+       "pose": "stand"
+      }
+     }
+    },
+    {
+     "set": "apartment",
+     "say": "Please! It's *freezing* out here!",
+     "speaker": "maya",
+     "mood": "panic",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     },
+     "look": 0,
+     "shake": 0.2
+    },
+    {
+     "set": "apartment",
+     "say": "That's not me. | Don't. Open. That door.",
+     "speaker": "maya",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     },
+     "prompt": "Would you open it?"
+    },
+    {
+     "set": "apartment",
+     "say": "The doorknob starts to *turn*.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     },
+     "look": 0,
+     "zoom": 0.14,
+     "shake": 0.3,
+     "sfx": "creak"
+    }
+   ],
+   "choice": {
+    "A": "Open the door",
+    "B": "Ask it something only Maya knows"
+   },
+   "choice_stakes": "It has her voice. Does it know her secrets?",
+   "hashtags": [
+    "#3am",
+    "#creepy",
+    "#roommate"
+   ],
+   "experiment": "Standalone 1: no part numbers, ~50 s, cold open",
+   "choice_lines": {
+    "intro": "",
+    "A": "A... open the door.",
+    "B": "Or B... ask it something only maya knows.",
+    "outro": "Comment A, or B."
+   },
+   "chip": "A OR B · DAILY DILEMMA"
+  },
+  {
+   "part": 2,
+   "pov": "POV: the last train won't stop until ONE person gets off",
+   "tag": "TONIGHT'S DILEMMA",
+   "title": "The last train only lets ONE person off 🚇",
+   "recap": {
+    "A": "Yesterday, you opened the door.",
+    "B": "Yesterday, you asked it something only Maya knows."
+   },
+   "opening": {
+    "A": [
+     {
+      "set": "apartment",
+      "say": "Nobody's there. | Just wet footprints... walking *inside*.",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "scared",
+        "pose": "stand"
+       }
+      },
+      "door_open": true,
+      "look": 0
+     },
+     {
+      "set": "apartment",
+      "say": "They're going toward *my room*.",
+      "speaker": "maya",
+      "mood": "panic",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "scared",
+        "pose": "stand"
+       }
+      },
+      "shake": 0.2
+     }
+    ],
+    "B": [
+     {
+      "set": "apartment",
+      "say": "What's my middle name?",
+      "speaker": "narrator",
+      "mood": "tense",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "scared",
+        "pose": "stand"
+       }
+      },
+      "look": 0
+     },
+     {
+      "set": "apartment",
+      "say": "...*Nice try.*",
+      "speaker": "maya",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "shocked",
+        "pose": "stand"
+       }
+      },
+      "look": 0,
+      "flicker": true
+     },
+     {
+      "set": "apartment",
+      "say": "Footsteps walk away down the hall. | Maya's phone buzzes: *'Let me in.'*",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "scared",
+        "pose": "stand"
+       }
+      },
+      "sfx": "buzz"
+     }
+    ]
+   },
+   "hook_line": "One stop that isn't on the map. One person has to get off. Who? 👇",
+   "cold_open": {
+    "set": "subway",
+    "say": "This is your stop. | Or *his*.",
+    "speaker": "dealer",
+    "mood": "dramatic",
+    "dist": 0.15,
+    "cast": {
+     "dez": {
+      "expr": "scared",
+      "pose": "sit"
+     },
+     "dealer": {
+      "expr": "smirk",
+      "pose": "sit"
+     }
+    },
+    "zoom": 0.15,
+    "flashforward": true,
+    "dutch": 0.05
+   },
+   "main": [
+    {
+     "set": "subway",
+     "say": "Last train home. One A.M. | Just you, Dez... and a man in a grey suit.",
+     "speaker": "narrator",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "sleep",
+       "pose": "sit"
+      },
+      "dealer": {
+       "expr": "calm",
+       "pose": "sit"
+      }
+     },
+     "blink": true
+    },
+    {
+     "set": "subway",
+     "say": "We just passed our stop. | And the next one. | And the *next*.",
+     "speaker": "dez",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "worried",
+       "pose": "sit"
+      },
+      "dealer": {
+       "expr": "calm",
+       "pose": "sit"
+      }
+     },
+     "flicker": true
+    },
+    {
+     "set": "subway",
+     "say": "It only stops when someone gets off. | Only *one* person.",
+     "speaker": "dealer",
+     "mood": "calm",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "shocked",
+       "pose": "sit"
+      },
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      }
+     }
+    },
+    {
+     "set": "subway",
+     "say": "The lights die. | The train slows at a station that *isn't on the map*.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "scared",
+       "pose": "sit"
+      },
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      }
+     },
+     "flicker": true,
+     "shake": 0.2
+    },
+    {
+     "set": "subway",
+     "say": "This is your stop. | Or *his*.",
+     "speaker": "dealer",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "scared",
+       "pose": "sit"
+      },
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      }
+     },
+     "zoom": 0.12
+    },
+    {
+     "set": "subway",
+     "say": "I'm not getting off here, man. | No way.",
+     "speaker": "dez",
+     "mood": "panic",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "scared",
+       "pose": "sit"
+      },
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      }
+     },
+     "prompt": "Who gets off?"
+    },
+    {
+     "set": "subway",
+     "say": "The doors slide open. | Cold air pours in.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "scared",
+       "pose": "sit"
+      },
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      }
+     },
+     "sfx": "latch"
+    }
+   ],
+   "choice": {
+    "A": "Get off yourself",
+    "B": "Make the stranger get off"
+   },
+   "choice_stakes": "The train won't move until someone steps out.",
+   "hashtags": [
+    "#subway",
+    "#lasttrain",
+    "#creepy"
+   ],
+   "experiment": "Standalone 2: payoff of yesterday's vote in the first 8 s",
+   "choice_lines": {
+    "intro": "",
+    "A": "A... get off yourself.",
+    "B": "Or B... make the stranger get off.",
+    "outro": "Comment A, or B."
+   },
+   "chip": "A OR B · DAILY DILEMMA",
+   "hook": ""
+  },
+  {
+   "part": 3,
+   "pov": "POV: a stranger offers you $10,000 to ignore your phone until sunrise",
+   "tag": "TONIGHT'S DILEMMA",
+   "title": "He offered me $10,000 to ignore my phone until sunrise 📱",
+   "recap": {
+    "A": "Yesterday, you got off the train.",
+    "B": "Yesterday, you made the stranger get off."
+   },
+   "opening": {
+    "A": [
+     {
+      "set": "subway",
+      "say": "The doors shut behind you. | The sign says your street... *backwards*.",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "shocked",
+        "pose": "sit"
+       }
+      },
+      "flicker": true
+     },
+     {
+      "set": "subway",
+      "say": "Through the window, Dez is screaming something. | The man in the suit is *gone*.",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "scared",
+        "pose": "sit"
+       }
+      },
+      "shake": 0.2
+     }
+    ],
+    "B": [
+     {
+      "set": "subway",
+      "say": "Smart choice.",
+      "speaker": "dealer",
+      "mood": "calm",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "worried",
+        "pose": "sit"
+       },
+       "dealer": {
+        "expr": "smirk",
+        "pose": "sit"
+       }
+      }
+     },
+     {
+      "set": "subway",
+      "say": "He steps off. The train moves. | Then Dez points: he's standing on the *next* platform too.",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "shocked",
+        "pose": "sit"
+       }
+      },
+      "shake": 0.2
+     }
+    ]
+   },
+   "hook_line": "$10,000 cash, or forty messages you can't explain. Which one? 👇",
+   "cold_open": {
+    "set": "diner",
+    "say": "The screen lights up through the napkin. | One word: *RUN*.",
+    "speaker": "narrator",
+    "mood": "dramatic",
+    "dist": 0.15,
+    "cast": {
+     "dealer": {
+      "expr": "smirk",
+      "pose": "sit"
+     },
+     "dez": {
+      "expr": "shocked",
+      "pose": "sit"
+     }
+    },
+    "flicker": true,
+    "zoom": 0.15,
+    "flashforward": true,
+    "dutch": 0.05
+   },
+   "main": [
+    {
+     "set": "diner",
+     "say": "Two A.M. diner. | A stranger slides into your booth like he *owns* it.",
+     "speaker": "narrator",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      },
+      "dez": {
+       "expr": "worried",
+       "pose": "sit"
+      }
+     },
+     "blink": true
+    },
+    {
+     "set": "diner",
+     "say": "Ten thousand dollars. | Just don't look at your phone... until *sunrise*.",
+     "speaker": "dealer",
+     "mood": "calm",
+     "dist": 0.15,
+     "cast": {
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      },
+      "dez": {
+       "expr": "shocked",
+       "pose": "sit"
+      }
+     },
+     "table_item": "contract"
+    },
+    {
+     "set": "diner",
+     "say": "Your phone buzzes. | Then again. | Then *forty times*.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      },
+      "dez": {
+       "expr": "worried",
+       "pose": "sit"
+      }
+     },
+     "sfx": "buzz",
+     "shake": 0.2
+    },
+    {
+     "set": "diner",
+     "say": "That's a lot of messages, bro. | What if it's your mom?",
+     "speaker": "dez",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      },
+      "dez": {
+       "expr": "worried",
+       "pose": "sit"
+      }
+     }
+    },
+    {
+     "set": "diner",
+     "say": "Read one... and the deal is off. | *Forever*.",
+     "speaker": "dealer",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      },
+      "dez": {
+       "expr": "worried",
+       "pose": "sit"
+      }
+     },
+     "zoom": 0.12,
+     "prompt": "Would you look?"
+    },
+    {
+     "set": "diner",
+     "say": "The screen lights up through the napkin. | One word: *RUN*.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "dealer": {
+       "expr": "smirk",
+       "pose": "sit"
+      },
+      "dez": {
+       "expr": "shocked",
+       "pose": "sit"
+      }
+     },
+     "flicker": true,
+     "zoom": 0.14
+    }
+   ],
+   "choice": {
+    "A": "Take the $10,000",
+    "B": "Check your phone"
+   },
+   "choice_stakes": "Ten grand... or forty messages that say RUN.",
+   "hashtags": [
+    "#money",
+    "#wouldyou",
+    "#diner"
+   ],
+   "experiment": "Standalone 3: money dilemma, ~48 s",
+   "choice_lines": {
+    "intro": "",
+    "A": "A... take the $10,000.",
+    "B": "Or B... check your phone.",
+    "outro": "Comment A, or B."
+   },
+   "chip": "A OR B · DAILY DILEMMA",
+   "hook": ""
+  },
+  {
+   "part": 4,
+   "pov": "POV: you're locked on a rooftop in a storm with 1% battery",
+   "tag": "TONIGHT'S DILEMMA",
+   "title": "Locked on a rooftop in a storm with 1% battery ⛈️",
+   "recap": {
+    "A": "Yesterday, you took the $10,000.",
+    "B": "Yesterday, you checked your phone."
+   },
+   "opening": {
+    "A": [
+     {
+      "set": "diner",
+      "say": "Sunrise. The man is gone. | The cash is *real*.",
+      "speaker": "narrator",
+      "mood": "calm",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "happy",
+        "pose": "sit"
+       }
+      },
+      "table_item": "contract"
+     },
+     {
+      "set": "diner",
+      "say": "Then you check your phone. | Forty messages... all sent from *your* number.",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "shocked",
+        "pose": "sit"
+       }
+      },
+      "zoom": 0.12
+     }
+    ],
+    "B": [
+     {
+      "set": "diner",
+      "say": "Deal's off.",
+      "speaker": "dealer",
+      "mood": "calm",
+      "dist": 0.15,
+      "cast": {
+       "dealer": {
+        "expr": "smirk",
+        "pose": "sit"
+       },
+       "dez": {
+        "expr": "worried",
+        "pose": "sit"
+       }
+      }
+     },
+     {
+      "set": "diner",
+      "say": "Every message says the same thing: | 'Don't take the money.' | Sent from *your* number.",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "dealer": {
+        "expr": "smirk",
+        "pose": "sit"
+       },
+       "dez": {
+        "expr": "shocked",
+        "pose": "sit"
+       }
+      },
+      "zoom": 0.12
+     }
+    ]
+   },
+   "hook_line": "Twenty-two floors. One percent. Someone behind the door. What do you do? 👇",
+   "cold_open": {
+    "set": "rooftop",
+    "say": "Then the handle *rattles*. | Someone's on the other side.",
+    "speaker": "narrator",
+    "mood": "dramatic",
+    "dist": 0.15,
+    "cast": {
+     "dez": {
+      "expr": "scared",
+      "pose": "stand"
+     }
+    },
+    "look": -0.6,
+    "sfx": "creak",
+    "zoom": 0.15,
+    "flashforward": true,
+    "dutch": 0.05
+   },
+   "main": [
+    {
+     "set": "rooftop",
+     "say": "The rooftop door slams. | *Locked.*",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "shocked",
+       "pose": "stand"
+      }
+     },
+     "sfx": "latch",
+     "shake": 0.3,
+     "flicker": true
+    },
+    {
+     "set": "rooftop",
+     "say": "Nope. No no no. | That door doesn't even *have* a lock.",
+     "speaker": "dez",
+     "mood": "panic",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     }
+    },
+    {
+     "set": "rooftop",
+     "say": "Rain. Wind. Twenty-two floors up. | Your phone: *one percent*.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "worried",
+       "pose": "stand"
+      }
+     },
+     "shake": 0.2
+    },
+    {
+     "set": "rooftop",
+     "say": "Fire escape's over there. | It's... rusty. *Real* rusty.",
+     "speaker": "dez",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "worried",
+       "pose": "stand"
+      }
+     }
+    },
+    {
+     "set": "rooftop",
+     "say": "Then the handle *rattles*. | Someone's on the other side.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     },
+     "look": -0.6,
+     "sfx": "creak",
+     "zoom": 0.12
+    },
+    {
+     "set": "rooftop",
+     "say": "They locked us out *on purpose*.",
+     "speaker": "dez",
+     "mood": "panic",
+     "dist": 0.15,
+     "cast": {
+      "dez": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     },
+     "prompt": "Climb or call?"
+    }
+   ],
+   "choice": {
+    "A": "Climb down the fire escape",
+    "B": "Call for help with 1%"
+   },
+   "choice_stakes": "Your phone dies in one call. The door is opening.",
+   "hashtags": [
+    "#rooftop",
+    "#storm",
+    "#survival"
+   ],
+   "experiment": "Standalone 4: survival dilemma, ~48 s",
+   "choice_lines": {
+    "intro": "",
+    "A": "A... climb down the fire escape.",
+    "B": "Or B... call for help with 1%.",
+    "outro": "Comment A, or B."
+   },
+   "chip": "A OR B · DAILY DILEMMA",
+   "hook": ""
+  },
+  {
+   "part": 5,
+   "pov": "POV: you're lost in a cave and your flashlight just died",
+   "tag": "TONIGHT'S DILEMMA",
+   "title": "Lost in a cave and the flashlight just died 🔦",
+   "recap": {
+    "A": "Yesterday, you climbed down the fire escape.",
+    "B": "Yesterday, you used your last 1% to call for help."
+   },
+   "opening": {
+    "A": [
+     {
+      "set": "rooftop",
+      "say": "Three floors down... a bolt *snaps*.",
+      "speaker": "narrator",
+      "mood": "panic",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "scared",
+        "pose": "stand"
+       }
+      },
+      "shake": 0.7
+     },
+     {
+      "set": "rooftop",
+      "say": "Window! Get in the window!",
+      "speaker": "dez",
+      "mood": "panic",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "scared",
+        "pose": "stand"
+       }
+      },
+      "shake": 0.4
+     },
+     {
+      "set": "apartment",
+      "say": "You crash into an empty apartment. | On the wall: a photo of you two on the roof. *Tonight.*",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {},
+      "flicker": true
+     }
+    ],
+    "B": [
+     {
+      "set": "rooftop",
+      "say": "It rings once. Someone picks up. | And you hear *rain* on their end.",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "worried",
+        "pose": "stand"
+       }
+      },
+      "sfx": "ring"
+     },
+     {
+      "set": "rooftop",
+      "say": "They're not coming to help. | They're *up here with us*.",
+      "speaker": "dez",
+      "mood": "panic",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "scared",
+        "pose": "stand"
+       }
+      },
+      "shake": 0.3
+     }
+    ]
+   },
+   "hook_line": "No light. Two tunnels. Only one goes up. Which way? 👇",
+   "cold_open": {
+    "set": "cave",
+    "say": "The flashlight *dies*.",
+    "speaker": "narrator",
+    "mood": "dramatic",
+    "dist": 0.15,
+    "cast": {
+     "maya": {
+      "expr": "scared",
+      "pose": "stand"
+     },
+     "dez": {
+      "expr": "scared",
+      "pose": "stand"
+     }
+    },
+    "glow": true,
+    "shake": 0.3,
+    "flicker": true,
+    "flashforward": true,
+    "zoom": 0.15,
+    "dutch": 0.05
+   },
+   "main": [
+    {
+     "set": "cave",
+     "say": "Two hours into the cave. | The flashlight *flickers*.",
+     "speaker": "narrator",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "worried",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "worried",
+       "pose": "stand"
+      }
+     },
+     "blink": true
+    },
+    {
+     "set": "cave",
+     "say": "Okay. Nobody panic. | Which way did we come in?",
+     "speaker": "maya",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "worried",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "worried",
+       "pose": "stand"
+      }
+     }
+    },
+    {
+     "set": "cave",
+     "say": "Left. | No, right! | I don't *know*!",
+     "speaker": "dez",
+     "mood": "panic",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "worried",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     }
+    },
+    {
+     "set": "cave",
+     "say": "Then you see it. | A *blue glow* down the left tunnel.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "shocked",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "shocked",
+       "pose": "stand"
+      }
+     },
+     "glow": true,
+     "zoom": 0.12
+    },
+    {
+     "set": "cave",
+     "say": "And from the right... a cold breeze. | Like *outside*.",
+     "speaker": "narrator",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "worried",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "worried",
+       "pose": "stand"
+      }
+     },
+     "glow": true
+    },
+    {
+     "set": "cave",
+     "say": "Caves don't glow, guys.",
+     "speaker": "maya",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "scared",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "worried",
+       "pose": "stand"
+      }
+     },
+     "glow": true,
+     "prompt": "Glow or wind?"
+    },
+    {
+     "set": "cave",
+     "say": "The flashlight *dies*.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "scared",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     },
+     "glow": true,
+     "shake": 0.3,
+     "flicker": true
+    }
+   ],
+   "choice": {
+    "A": "Follow the blue glow",
+    "B": "Follow the cold wind"
+   },
+   "choice_stakes": "No light. Two tunnels. Only one way out.",
+   "hashtags": [
+    "#cave",
+    "#lost",
+    "#survival"
+   ],
+   "experiment": "Standalone 5: trio cast, ~50 s",
+   "choice_lines": {
+    "intro": "",
+    "A": "A... follow the blue glow.",
+    "B": "Or B... follow the cold wind.",
+    "outro": "Comment A, or B."
+   },
+   "chip": "A OR B · DAILY DILEMMA",
+   "hook": ""
+  },
+  {
+   "part": 6,
+   "pov": "POV: your smart speaker starts warning you about your roommate",
+   "tag": "TONIGHT'S DILEMMA",
+   "title": "My smart speaker started warning me about my roommate 🔊",
+   "recap": {
+    "A": "Yesterday, you followed the blue glow.",
+    "B": "Yesterday, you followed the cold wind."
+   },
+   "opening": {
+    "A": [
+     {
+      "set": "cave",
+      "say": "It's not a light. | It's *phone screens*. Hundreds of them.",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "shocked",
+        "pose": "stand"
+       },
+       "dez": {
+        "expr": "shocked",
+        "pose": "stand"
+       }
+      },
+      "glow": true
+     },
+     {
+      "set": "cave",
+      "say": "Those are... missing hikers' phones.",
+      "speaker": "maya",
+      "mood": "panic",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "scared",
+        "pose": "stand"
+       },
+       "dez": {
+        "expr": "scared",
+        "pose": "stand"
+       }
+      },
+      "glow": true,
+      "shake": 0.2
+     }
+    ],
+    "B": [
+     {
+      "set": "cave",
+      "say": "Ten minutes of crawling... | then *stars*. You're out.",
+      "speaker": "narrator",
+      "mood": "calm",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "happy",
+        "pose": "stand"
+       }
+      }
+     },
+     {
+      "set": "cave",
+      "say": "Wait. | Where's *Maya*?",
+      "speaker": "dez",
+      "mood": "panic",
+      "dist": 0.15,
+      "cast": {
+       "dez": {
+        "expr": "shocked",
+        "pose": "stand"
+       }
+      },
+      "shake": 0.2
+     }
+    ]
+   },
+   "hook_line": "A glitch... or the only thing looking out for you? 👇",
+   "cold_open": {
+    "set": "apartment",
+    "say": "Unplug me... | and I can't warn you anymore.",
+    "speaker": "halden",
+    "mood": "dramatic",
+    "dist": 0.15,
+    "cast": {
+     "maya": {
+      "expr": "scared",
+      "pose": "stand"
+     }
+    },
+    "look": -0.5,
+    "prompt": "Trust the speaker?",
+    "flashforward": true,
+    "zoom": 0.15,
+    "dutch": 0.05
+   },
+   "main": [
+    {
+     "set": "apartment",
+     "say": "Midnight. The smart speaker lights up. | Nobody said a word.",
+     "speaker": "narrator",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "calm",
+       "pose": "sit"
+      }
+     },
+     "blink": true,
+     "look": -0.5
+    },
+    {
+     "set": "apartment",
+     "say": "Reminder: | do not let Maya into the kitchen.",
+     "speaker": "halden",
+     "mood": "calm",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "shocked",
+       "pose": "sit"
+      }
+     },
+     "look": -0.5
+    },
+    {
+     "set": "apartment",
+     "say": "Why would it say that? | It's *my* apartment.",
+     "speaker": "maya",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "shocked",
+       "pose": "stand"
+      }
+     }
+    },
+    {
+     "set": "apartment",
+     "say": "Reminder: the kitchen window is open. | You did not open it.",
+     "speaker": "halden",
+     "mood": "tense",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "worried",
+       "pose": "stand"
+      }
+     },
+     "look": -0.5,
+     "flicker": true
+    },
+    {
+     "set": "apartment",
+     "say": "You never open that window. | *Ever.*",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "worried",
+       "pose": "stand"
+      }
+     },
+     "zoom": 0.12
+    },
+    {
+     "set": "apartment",
+     "say": "Unplug me... | and I can't warn you anymore.",
+     "speaker": "halden",
+     "mood": "dramatic",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     },
+     "look": -0.5,
+     "prompt": "Trust the speaker?"
+    }
+   ],
+   "choice": {
+    "A": "Unplug the speaker",
+    "B": "Check the kitchen"
+   },
+   "choice_stakes": "A glitch... or the only thing watching out for you?",
+   "hashtags": [
+    "#smarthome",
+    "#ai",
+    "#creepy"
+   ],
+   "experiment": "Standalone 6: tech-horror, ~48 s",
+   "choice_lines": {
+    "intro": "",
+    "A": "A... unplug the speaker.",
+    "B": "Or B... check the kitchen.",
+    "outro": "Comment A, or B."
+   },
+   "chip": "A OR B · DAILY DILEMMA",
+   "hook": ""
+  },
+  {
+   "part": 7,
+   "pov": "POV: your raft hits a fork... a bear on one side, a waterfall on the other",
+   "tag": "TONIGHT'S DILEMMA",
+   "title": "The river splits: a bear or a waterfall? 🛶",
+   "recap": {
+    "A": "Yesterday, you unplugged the speaker.",
+    "B": "Yesterday, you checked the kitchen."
+   },
+   "opening": {
+    "A": [
+     {
+      "set": "apartment",
+      "say": "Silence. | Then the *fridge* starts talking.",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "shocked",
+        "pose": "stand"
+       }
+      },
+      "flicker": true
+     },
+     {
+      "set": "apartment",
+      "say": "That was *rude*.",
+      "speaker": "halden",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "scared",
+        "pose": "stand"
+       }
+      },
+      "look": -0.5,
+      "shake": 0.2
+     }
+    ],
+    "B": [
+     {
+      "set": "apartment",
+      "say": "The window's open. Rain on the floor. | A note on the counter: *'Thanks for listening.'*",
+      "speaker": "narrator",
+      "mood": "dramatic",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "worried",
+        "pose": "stand"
+       }
+      }
+     },
+     {
+      "set": "apartment",
+      "say": "That's... *my* handwriting.",
+      "speaker": "maya",
+      "mood": "panic",
+      "dist": 0.15,
+      "cast": {
+       "maya": {
+        "expr": "scared",
+        "pose": "stand"
+       }
+      },
+      "shake": 0.2
+     }
+    ]
+   },
+   "hook_line": "Ten seconds to the fork. Bear or waterfall? 👇",
+   "cold_open": {
+    "set": "river",
+    "say": "Pick a side! | We have to pick *now*!",
+    "speaker": "maya",
+    "mood": "panic",
+    "dist": 0.82,
+    "cast": {
+     "maya": {
+      "expr": "scared",
+      "pose": "stand"
+     },
+     "dez": {
+      "expr": "scared",
+      "pose": "stand"
+     }
+    },
+    "shake": 0.6,
+    "prompt": "Bear or waterfall?",
+    "flashforward": true,
+    "zoom": 0.15,
+    "dutch": 0.05
+   },
+   "main": [
+    {
+     "set": "river",
+     "say": "Three hours down the river. | Then the map just... *ends*.",
+     "speaker": "narrator",
+     "mood": "calm",
+     "dist": 0.15,
+     "cast": {
+      "maya": {
+       "expr": "calm",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "calm",
+       "pose": "stand"
+      }
+     },
+     "blink": true
+    },
+    {
+     "set": "river",
+     "say": "Uh. Fork in the river. | Coming up *fast*.",
+     "speaker": "dez",
+     "mood": "tense",
+     "dist": 0.42,
+     "cast": {
+      "maya": {
+       "expr": "worried",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "worried",
+       "pose": "stand"
+      }
+     }
+    },
+    {
+     "set": "river",
+     "say": "Left: calm water... | and a *bear* on the bank.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.55,
+     "cast": {
+      "maya": {
+       "expr": "shocked",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "shocked",
+       "pose": "stand"
+      }
+     },
+     "look": -0.6
+    },
+    {
+     "set": "river",
+     "say": "Right: rapids. *Loud* ones. | Waterfall loud.",
+     "speaker": "narrator",
+     "mood": "dramatic",
+     "dist": 0.66,
+     "cast": {
+      "maya": {
+       "expr": "worried",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     },
+     "look": 0.6,
+     "shake": 0.4
+    },
+    {
+     "set": "river",
+     "say": "Pick a side! | We have to pick *now*!",
+     "speaker": "maya",
+     "mood": "panic",
+     "dist": 0.82,
+     "cast": {
+      "maya": {
+       "expr": "scared",
+       "pose": "stand"
+      },
+      "dez": {
+       "expr": "scared",
+       "pose": "stand"
+      }
+     },
+     "shake": 0.6,
+     "prompt": "Bear or waterfall?"
+    }
+   ],
+   "choice": {
+    "A": "Go left past the bear",
+    "B": "Take the rapids"
+   },
+   "choice_stakes": "Ten seconds to the fork. Pick a side.",
+   "hashtags": [
+    "#raft",
+    "#river",
+    "#survival"
+   ],
+   "experiment": "Standalone 7: daytime outdoor, returns to the raft look that got the most views",
+   "choice_lines": {
+    "intro": "",
+    "A": "A... go left past the bear.",
+    "B": "Or B... take the rapids.",
+    "outro": "Comment A, or B."
+   },
+   "chip": "A OR B · DAILY DILEMMA",
+   "hook": ""
+  }
+ ]
+}

@@ -126,10 +126,12 @@ def pine(ctx, x, y, h, color):
 # ---------- cast ----------
 def draw_cast(ctx, sc, spots, t, talk):
     order = sorted(spots.items(), key=lambda kv: kv[1][1])  # farther (higher) first
+    seats = sc.get("_seat", {})
     for i, (name, (x, y, s)) in enumerate(order):
-        c = sc.get("cast", {}).get(name, {})
-        P.draw_person(ctx, x, y, s, P.CAST[name], c.get("expr", "calm"), c.get("pose", "stand"),
-                      t, talk.get(name, 0.0), c.get("prop"), seed=1.7 * (i + 1))
+        real = seats.get(name, name)
+        c = sc.get("cast", {}).get(real, sc.get("cast", {}).get(name, {}))
+        P.draw_person(ctx, x, y, s, P.CAST[real], c.get("expr", "calm"), c.get("pose", "stand"),
+                      t, talk.get(real, talk.get(name, 0.0)), c.get("prop"), seed=1.7 * (i + 1))
 
 
 # ---------- sets ----------
@@ -1359,7 +1361,7 @@ def set_rooftop(ctx, sc, t):
 # frame (y -600..H+600) so the camera can look up at the ceiling or down at the floor.
 
 def _cast(ctx, sc, spots, t, talk):
-    present = sc.get("cast", {})
+    present = set(sc.get("cast", {})) | {k for k, v in sc.get("_seat", {}).items() if v in sc.get("cast", {})}
     draw_cast(ctx, sc, {k: v for k, v in spots.items() if k in present}, t, talk)
 
 
@@ -2049,7 +2051,7 @@ def draw_pill(ctx, text, y, bg=(1, 1, 1), fg=(0.07, 0.07, 0.1), size=54):
 
 def speaker_tag(ctx, name, lt):
     a = ease_out(lt / 0.2)
-    label = name.upper()
+    label = THEME.get("names", {}).get(name, name).upper()
     font(ctx, 40)
     tw = ctx.text_extents(label)[4]
     col = P.rgb(P.CAST[name].get("tag", P.CAST[name]["top"]))
@@ -2233,7 +2235,7 @@ def draw_choice(ctx, surf, sc, lt, dur, part_no):
         ctx.fill()
         font(ctx, 40)
         ctx.set_source_rgba(1, 1, 1, 0.85 * ca)
-        msg = f"Most votes decides Part {part_no + 1}"
+        msg = "Tomorrow: see what happens" if SOLO[0] else f"Most votes decides Part {part_no + 1}"
         e = ctx.text_extents(msg)
         ctx.move_to(W / 2 - e[4] / 2, 1730)
         ctx.show_text(msg)
@@ -2388,7 +2390,7 @@ def draw_contract(ctx, surf, sc, lt, dur, part_no):
         outlined_text(ctx, "COMMENT A OR B", W / 2, 1660, gold, sw=16)
         font(ctx, 46)
         ctx.set_source_rgba(1, 1, 1, 0.9 * ca)
-        msg = f"Most votes decides Part {part_no + 1}"
+        msg = "Tomorrow: see what happens" if SOLO[0] else f"Most votes decides Part {part_no + 1}"
         e = ctx.text_extents(msg)
         ctx.move_to(W / 2 - e[4] / 2, 1750)
         ctx.show_text(msg)
@@ -2401,7 +2403,10 @@ def series_parts_recap(part):
 def draw_ui2(ctx, series, part, part_no, t, total, sc, lt, heading, hook, i):
     """Story-style progress bar, a heading that collapses into a small series chip after the
     opening, and comment prompts that pop in mid-episode."""
-    n = len(series["parts"])
+    solo = series.get("format") == "standalone"
+    n = 1 if solo else len(series["parts"])
+    if solo:
+        part_no = 1
     x0, gap, y = 40, 10, 64
     seg = (W - 2 * x0 - gap * (n - 1)) / n
     for k in range(n):
@@ -2419,7 +2424,8 @@ def draw_ui2(ctx, series, part, part_no, t, total, sc, lt, heading, hook, i):
     head_a = 1 if t < 4.5 else max(0, 1 - (t - 4.5) / 0.5)
     chip_a = 1 - head_a
     if head_a > 0:
-        draw_pill(ctx, f"PART {part_no} OF {n}" + (" \u00b7 FINALE" if part.get("final") else ""), 190,
+        draw_pill(ctx, (part.get("tag") or "A OR B?") if solo else
+                  f"PART {part_no} OF {n}" + (" \u00b7 FINALE" if part.get("final") else ""), 190,
                   bg=(0.07, 0.07, 0.1), fg=(1, 1, 1), size=40)
         font(ctx, 62)
         ctx.push_group()
@@ -2430,7 +2436,8 @@ def draw_ui2(ctx, series, part, part_no, t, total, sc, lt, heading, hook, i):
         if hook and i == 0 and lt < 3.2:
             draw_pill(ctx, hook, 560, bg=ACCENT(), size=44)
     if chip_a > 0:
-        label = f"{series['title'].upper()}  \u00b7  PART {part_no}/{n}"
+        label = (part.get("chip") or series["title"]).upper() if solo else \
+            f"{series['title'].upper()}  \u00b7  PART {part_no}/{n}"
         font(ctx, 34)
         tw = ctx.text_extents(label)[4]
         ctx.set_source_rgba(0.07, 0.07, 0.1, 0.72 * chip_a)
@@ -2440,9 +2447,9 @@ def draw_ui2(ctx, series, part, part_no, t, total, sc, lt, heading, hook, i):
         ctx.move_to(W / 2 - tw / 2, 147)
         ctx.show_text(label)
     if sc.get("recap") and lt < sc.get("_dur", 99):
-        draw_pill(ctx, "PREVIOUSLY...", 650, bg=(0.07, 0.07, 0.1), fg=ACCENT(), size=40)
+        draw_pill(ctx, "YESTERDAY'S VOTE" if solo else "PREVIOUSLY...", 650, bg=(0.07, 0.07, 0.1), fg=ACCENT(), size=40)
     first_story = (1 if series_parts_recap(part) else 0) + (1 if part.get("cold_open") else 0)
-    if part_no > 1 and EXTRA.get("shoutout") and i == first_story and 0.2 < lt < 4.2 and t > 4.0:
+    if (part_no > 1 or solo) and EXTRA.get("shoutout") and i == first_story and 0.2 < lt < 4.2 and t > 4.0:
         a_ = min(1, (lt - 0.2) / 0.3, (4.2 - lt) / 0.3)
         ctx.push_group()
         draw_pill(ctx, f"SHOUT-OUT {EXTRA['shoutout']}", 560, bg=ACCENT(), size=40)
@@ -2557,6 +2564,11 @@ def target_yaw(sc):
     if sc.get("choice"):
         return 0
     spk = sc.get("speaker", "narrator")
+    if SOLO[0] and "look" not in sc:  # turn toward the spot this person fills in this set
+        slot = next((k for k, v in sc.get("_seat", {}).items() if v == spk), spk)
+        yaw = {"jade": -290, "marco": 290, "nia": 330, "dealer": -40, "maya": -290, "dez": 290}
+        if slot in yaw and slot in sc.get("cast", {}) or spk in sc.get("cast", {}):
+            return yaw.get(slot, sw.get(spk, 0))
     if spk in sw and "look" not in sc:
         return sw[spk]
     return (sc.get("look", 0) or 0) * 300
@@ -2601,6 +2613,12 @@ def word_times(text, vo_len, start):
 
 
 EXTRA = {}
+SOLO = [False]
+# Sets were drawn for one cast; these let the recurring duo stand in the same spots.
+SEATS = {"river": {"jade": "maya", "marco": "dez"}, "rock": {"jade": "maya", "marco": "dez"},
+         "cave": {"jade": "maya", "marco": "dez"}, "bank": {"jade": "maya", "marco": "dez"},
+         "subway": {"nia": "dez"}, "diner": {"nia": "dez"}, "apartment": {"nia": "maya"},
+         "rooftop": {"nia": "dez"}}
 
 
 def render(series_path, part_no, branch, out, extra=None):
@@ -2621,7 +2639,17 @@ def render(series_path, part_no, branch, out, extra=None):
     prev = next((p for p in series["parts"] if p["part"] == part_no - 1), None)
     winner_text = prev["choice"][branch] if (prev and branch and prev.get("choice")) else ""
     hook = part.get("hook", "").replace("{winner_text}", winner_text).replace("{winner}", branch or "").strip()
-    heading = series.get("pov", "")
+    heading = part.get("pov") or series.get("pov", "")
+    SOLO[0] = series.get("format") == "standalone"
+    if SOLO[0]:
+        hook = ""
+        for sc in scenes:
+            seat = dict(SEATS.get(sc.get("set"), {}), **sc.get("seat", {}))
+            sc["_seat"] = seat
+            sc["cast"] = dict(sc.get("cast", {}))
+            for slot, real in seat.items():
+                if real in sc["cast"] and slot not in sc["cast"]:
+                    sc["cast"][slot] = sc["cast"][real]
     if part_no == 1:
         hook = ""  # Part 1 opens on the heading alone
     THEME.clear()

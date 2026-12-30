@@ -30,15 +30,18 @@ def description(series, part, fill, channel, prev_links, playlist_url, votes=Non
     if winner and votes and sum(votes.values()):
         pct = round(100 * votes[winner] / sum(votes.values()))
         lines.append(f"Last part, {pct}% of you voted {winner}. Here's what happened.")
+    solo = series.get("format") == "standalone"
     if part.get("choice"):
         lines += ["", f"🅰️ {part['choice']['A']}", f"🅱️ {part['choice']['B']}", "",
+                  "Most votes wins. Tomorrow's episode opens with what happened." if solo else
                   f"Most votes decides Part {n + 1}. It drops tomorrow."]
     elif part.get("final"):
         lines += ["", "That's the finale. Thanks for steering this one.",
                   series.get("next_teaser", "A new series starts tomorrow.")]
-    if prev_links:  # links in Shorts descriptions aren't clickable, so name the way in instead
+    if prev_links and not solo:  # links in Shorts descriptions aren't clickable, so name the way in instead
         lines += ["", f"Missed Part 1? It's in the \"{series['title']}\" playlist on our channel."]
-    lines += ["", f"Follow @{channel} so you don't miss the next part.", ""]
+    lines += ["", f"Follow @{channel} so you don't miss the next part.", ""] if not solo else \
+        ["", f"New dilemma every day. Follow @{channel} 🔔", ""]
     tags = series.get("hashtags", []) + part.get("hashtags", [])
     seen, ordered = set(), []
     for h in tags + BASE_HASHTAGS:
@@ -60,8 +63,11 @@ def tags(series):
     return out
 
 
-def vote_comment(part):
+def vote_comment(part, series=None):
     n = part["part"]
+    if series and series.get("format") == "standalone" and part.get("choice"):
+        return (f"👇 VOTE HERE: comment A or B. Tomorrow's episode shows what happens.\n"
+                f"🅰️ {part['choice']['A']}\n🅱️ {part['choice']['B']}")
     if part.get("final"):
         return "🎬 Series over! Which choice was the hardest? Next series starts tomorrow, follow so you don't miss Part 1."
     return (f"👇 VOTE HERE: comment A or B. One vote each, and the winning choice happens in Part {n + 1} tomorrow.\n"

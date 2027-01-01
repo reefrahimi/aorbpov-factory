@@ -1,7 +1,7 @@
 {
   "series": "03-daily-dilemma.json",
-  "next_part": 4,
-  "last_video_id": "I2kHZej4H20",
+  "next_part": 5,
+  "last_video_id": "NnIJlxFT0jk",
   "done": [
     "01-the-raft.json",
     "02-the-elevator.json"
@@ -116,6 +116,18 @@
       },
       "title": "He offered me $10,000 to ignore my phone until sunrise \ud83d\udcf1 #shorts",
       "experiment": "Standalone 3: money dilemma, ~48 s"
+    },
+    {
+      "series": "03-daily-dilemma.json",
+      "part": 4,
+      "branch": "B",
+      "video": "NnIJlxFT0jk",
+      "votes_in": {
+        "A": 0,
+        "B": 0
+      },
+      "title": "Locked on a rooftop in a storm with 1% battery \u26c8\ufe0f #shorts",
+      "experiment": "Standalone 4: survival dilemma, ~48 s"
     }
   ],
   "playlists": {
@@ -123,5 +135,5 @@
     "02-the-elevator.json": "PLVGVDwsK3e3c",
     "03-daily-dilemma.json": "PLNNiCh-HBjME"
   },
-  "last_post_date": "2026-12-31"
+  "last_post_date": "2027-01-01"
 }

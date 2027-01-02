@@ -1,7 +1,7 @@
 {
   "series": "03-daily-dilemma.json",
-  "next_part": 5,
-  "last_video_id": "NnIJlxFT0jk",
+  "next_part": 6,
+  "last_video_id": "JO-Bti2iumk",
   "done": [
     "01-the-raft.json",
     "02-the-elevator.json"
@@ -128,6 +128,18 @@
       },
       "title": "Locked on a rooftop in a storm with 1% battery \u26c8\ufe0f #shorts",
       "experiment": "Standalone 4: survival dilemma, ~48 s"
+    },
+    {
+      "series": "03-daily-dilemma.json",
+      "part": 5,
+      "branch": "B",
+      "video": "JO-Bti2iumk",
+      "votes_in": {
+        "A": 0,
+        "B": 0
+      },
+      "title": "Lost in a cave and the flashlight just died \ud83d\udd26 #shorts",
+      "experiment": "Standalone 5: trio cast, ~50 s"
     }
   ],
   "playlists": {
@@ -135,5 +147,5 @@
     "02-the-elevator.json": "PLVGVDwsK3e3c",
     "03-daily-dilemma.json": "PLNNiCh-HBjME"
   },
-  "last_post_date": "2027-01-01"
+  "last_post_date": "2027-01-02"
 }
